@@ -52,6 +52,12 @@ Removing upstream source files from Git does not remove these obligations or
 the scientific lineage of this implementation. Please cite both predecessor
 papers as well as this package when using it in research.
 
+The additional numerical regression samples in `docs/evidence` and
+`tests/benchmark/audit_gauge_corpus.json` come from the C++ reference
+calculations and the companion Orbifolder RL experiments. They preserve
+the inputs and observations used in the validation reports. The package
+does not bundle the companion project's software, trained models or databases.
+
 Rust dependencies retain their own licenses (including PyO3, Rayon and the
 num/serde ecosystem). Resolved versions are recorded in [Cargo.lock](./Cargo.lock).
 

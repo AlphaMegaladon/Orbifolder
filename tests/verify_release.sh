@@ -19,5 +19,8 @@ cargo test --workspace --locked
 maturin build --release --locked --out "$wheel_dir"
 python -m pip install --force-reinstall --no-deps "$wheel_dir"/*.whl
 python tests/run_installed_tests.py
+# Replay the portable physics cases with the installed wheel and frozen inputs.
+python tests/ground_truth/audit_affine.py --mode guard
+python tests/benchmark/check_wilson_phases.py
 mkdir -p dist
 cp -- "$wheel_dir"/*.whl dist/

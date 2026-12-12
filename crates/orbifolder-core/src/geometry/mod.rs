@@ -7,7 +7,7 @@ mod space;
 pub use embedding::{
     DiscreteTorsion, EmbeddingFailure, EmbeddingSpec, LocalElement, ModularCheck, OrbifoldGroup,
     TheorySpec, TorsionPolicy, embed, embedding_orders, invariant_supercharges, validate_embedding,
-    validate_embedding_detailed,
+    validate_embedding_detailed, validate_embedding_for_theory,
 };
 pub use prefix::{PrefixError, PrefixMasker, PrefixSpec};
 pub use space::{
@@ -31,6 +31,12 @@ pub enum ModelError {
     NoFixedLocus,
     InvalidEmbeddingOrder,
     WilsonRelation,
+    UnsupportedWilsonPhase {
+        relation: usize,
+        slot: usize,
+        value: crate::math_core::Rational,
+    },
+    UnsupportedTheoryGeometry(TheorySpec),
     ModularInvariance {
         left: usize,
         right: usize,
@@ -49,7 +55,26 @@ impl From<MathError> for ModelError {
 }
 impl std::fmt::Display for ModelError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{self:?}")
+        match self {
+            Self::UnsupportedTheoryGeometry(TheorySpec::Susy) => {
+                f.write_str("SUSY requires a spin lift preserving at least one supercharge")
+            }
+            Self::UnsupportedTheoryGeometry(TheorySpec::NonSusy) => {
+                f.write_str("Non-SUSY requires the order-two Witten generator in factor 0")
+            }
+            Self::UnsupportedWilsonPhase {
+                relation,
+                slot,
+                value,
+            } => write!(
+                f,
+                "Wilson relation {relation} pairs with slot {slot} to {value}. The supported vacuum phase requires an even integer"
+            ),
+            Self::UnsupportedTorsionProjection => {
+                f.write_str("The non-SUSY projector does not support nontrivial discrete torsion")
+            }
+            _ => write!(f, "{self:?}"),
+        }
     }
 }
 impl std::error::Error for ModelError {}

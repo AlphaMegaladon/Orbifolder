@@ -690,6 +690,7 @@ pub struct Geometry {
     space: SpaceGroup,
     sectors: Vec<Sector>,
     wilson: WilsonRelations,
+    supercharges: Vec<RightWeight>,
 }
 #[cfg(feature = "test-geometry-build-count")]
 static BUILD_COUNT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
@@ -771,10 +772,12 @@ impl Geometry {
             return Err(ModelError::InvalidPresentation);
         }
         let wilson = WilsonRelations::new(&space)?;
+        let twists = space.generators().each_ref().map(|g| g.twist.clone());
         Ok(Self {
             space,
             sectors,
             wilson,
+            supercharges: super::invariant_supercharges(&twists),
         })
     }
     pub fn space_group(&self) -> &SpaceGroup {
@@ -785,5 +788,8 @@ impl Geometry {
     }
     pub fn wilson_relations(&self) -> &WilsonRelations {
         &self.wilson
+    }
+    pub fn supercharges(&self) -> &[RightWeight] {
+        &self.supercharges
     }
 }

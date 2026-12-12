@@ -1,0 +1,26 @@
+#version 450
+
+// Bounded slice of SUSY Z3/E8xE8 with V=n/3, n integral and all W zero.
+layout(local_size_x = 128) in;
+layout(set = 0, binding = 0, std430) readonly buffer Input { int coordinates[]; };
+layout(set = 0, binding = 1, std430) writeonly buffer Output { uint valid[]; };
+layout(push_constant) uniform Parameters { uint count; };
+
+void main() {
+    uint index = gl_GlobalInvocationID.x;
+    if (index >= count) {
+        return;
+    }
+    int first = 0;
+    int second = 0;
+    int norm = 0;
+    uint base = gl_WorkGroupID.x * (16 * 128) + gl_LocalInvocationID.x;
+    for (uint j = 0; j < 8; ++j) {
+        int a = coordinates[base + j * 128];
+        int b = coordinates[base + (j + 8) * 128];
+        first += a;
+        second += b;
+        norm += a * a + b * b;
+    }
+    valid[index] = uint(((first | second) & 1) == 0 && norm % 6 == 0);
+}

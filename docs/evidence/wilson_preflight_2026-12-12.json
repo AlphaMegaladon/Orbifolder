@@ -1,0 +1,535 @@
+{
+  "archive": "shared_pure_rotations_020",
+  "date": "2026-12-12",
+  "overall": {
+    "counts": {
+      "D": 3871,
+      "certified": 60424,
+      "matching_native_verified": 60415,
+      "matching_unknown_witness": 2092,
+      "models": 62507,
+      "predicted_unknown": 2092,
+      "predicted_verified": 60415,
+      "unknown_D": 165,
+      "unknown_D_certified": 1,
+      "unknown_certified": 9
+    },
+    "differences": [],
+    "statuses": [
+      [
+        "unknown",
+        "unsupported",
+        "unsupported_wilson_phase",
+        2092
+      ],
+      [
+        "verified",
+        null,
+        null,
+        60415
+      ]
+    ],
+    "unique_unknown_keys": 1933
+  },
+  "phases": {
+    "acquisition": {
+      "affected_backgrounds": {
+        "non_susy_z3": {
+          "D": 2,
+          "certified": 0,
+          "matching_unknown_witness": 16,
+          "models": 16,
+          "predicted_unknown": 16,
+          "unknown_D": 2,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z3xz3_2_1": {
+          "D": 3,
+          "certified": 0,
+          "matching_unknown_witness": 17,
+          "models": 17,
+          "predicted_unknown": 17,
+          "unknown_D": 3,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z3xz3_4_1": {
+          "D": 2,
+          "certified": 0,
+          "matching_unknown_witness": 15,
+          "models": 15,
+          "predicted_unknown": 15,
+          "unknown_D": 2,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z3xz3_wl": {
+          "D": 1,
+          "certified": 0,
+          "matching_unknown_witness": 18,
+          "models": 18,
+          "predicted_unknown": 18,
+          "unknown_D": 1,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z6_ii": {
+          "D": 1,
+          "certified": 2,
+          "matching_native_verified": 2,
+          "matching_unknown_witness": 12,
+          "models": 14,
+          "predicted_unknown": 12,
+          "predicted_verified": 2,
+          "unknown_D": 1,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z6_ii_2_1": {
+          "D": 1,
+          "certified": 1,
+          "matching_native_verified": 1,
+          "matching_unknown_witness": 10,
+          "models": 11,
+          "predicted_unknown": 10,
+          "predicted_verified": 1,
+          "unknown_D": 1,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z6_ii_3_1": {
+          "D": 0,
+          "certified": 0,
+          "matching_unknown_witness": 14,
+          "models": 14,
+          "predicted_unknown": 14,
+          "unknown_D": 0,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        }
+      },
+      "counts": {
+        "D": 583,
+        "certified": 4898,
+        "matching_native_verified": 4898,
+        "matching_unknown_witness": 102,
+        "models": 5000,
+        "predicted_unknown": 102,
+        "predicted_verified": 4898,
+        "unknown_D": 10,
+        "unknown_D_certified": 0,
+        "unknown_certified": 0
+      },
+      "statuses": [
+        [
+          "unknown",
+          "unsupported",
+          "unsupported_wilson_phase",
+          102
+        ],
+        [
+          "verified",
+          null,
+          null,
+          4898
+        ]
+      ],
+      "unique_unknown_keys": 102
+    },
+    "collection": {
+      "affected_backgrounds": {
+        "non_susy_z3": {
+          "D": 14,
+          "certified": 1,
+          "matching_native_verified": 1,
+          "matching_unknown_witness": 199,
+          "models": 200,
+          "predicted_unknown": 199,
+          "predicted_verified": 1,
+          "unknown_D": 14,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z3xz3_2_1": {
+          "D": 26,
+          "certified": 2,
+          "matching_unknown_witness": 200,
+          "models": 200,
+          "predicted_unknown": 200,
+          "unknown_D": 26,
+          "unknown_D_certified": 0,
+          "unknown_certified": 2
+        },
+        "non_susy_z3xz3_4_1": {
+          "D": 20,
+          "certified": 3,
+          "matching_unknown_witness": 200,
+          "models": 200,
+          "predicted_unknown": 200,
+          "unknown_D": 20,
+          "unknown_D_certified": 0,
+          "unknown_certified": 3
+        },
+        "non_susy_z3xz3_wl": {
+          "D": 29,
+          "certified": 2,
+          "matching_unknown_witness": 200,
+          "models": 200,
+          "predicted_unknown": 200,
+          "unknown_D": 29,
+          "unknown_D_certified": 0,
+          "unknown_certified": 2
+        },
+        "non_susy_z6_ii": {
+          "D": 1,
+          "certified": 59,
+          "matching_native_verified": 59,
+          "matching_unknown_witness": 141,
+          "models": 200,
+          "predicted_unknown": 141,
+          "predicted_verified": 59,
+          "unknown_D": 1,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z6_ii_2_1": {
+          "D": 9,
+          "certified": 4,
+          "matching_native_verified": 4,
+          "matching_unknown_witness": 196,
+          "models": 200,
+          "predicted_unknown": 196,
+          "predicted_verified": 4,
+          "unknown_D": 9,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z6_ii_3_1": {
+          "D": 1,
+          "certified": 0,
+          "matching_unknown_witness": 200,
+          "models": 200,
+          "predicted_unknown": 200,
+          "unknown_D": 1,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        }
+      },
+      "counts": {
+        "D": 1550,
+        "certified": 34578,
+        "matching_native_verified": 34571,
+        "matching_unknown_witness": 1336,
+        "models": 35907,
+        "predicted_unknown": 1336,
+        "predicted_verified": 34571,
+        "unknown_D": 100,
+        "unknown_D_certified": 0,
+        "unknown_certified": 7
+      },
+      "statuses": [
+        [
+          "unknown",
+          "unsupported",
+          "unsupported_wilson_phase",
+          1336
+        ],
+        [
+          "verified",
+          null,
+          null,
+          34571
+        ]
+      ],
+      "unique_unknown_keys": 1336
+    },
+    "evaluation": {
+      "affected_backgrounds": {
+        "non_susy_z3": {
+          "D": 8,
+          "certified": 0,
+          "matching_unknown_witness": 97,
+          "models": 97,
+          "predicted_unknown": 97,
+          "unknown_D": 8,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z3xz3_2_1": {
+          "D": 12,
+          "certified": 0,
+          "matching_unknown_witness": 100,
+          "models": 100,
+          "predicted_unknown": 100,
+          "unknown_D": 12,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z3xz3_4_1": {
+          "D": 9,
+          "certified": 1,
+          "matching_unknown_witness": 86,
+          "models": 86,
+          "predicted_unknown": 86,
+          "unknown_D": 9,
+          "unknown_D_certified": 0,
+          "unknown_certified": 1
+        },
+        "non_susy_z3xz3_wl": {
+          "D": 20,
+          "certified": 1,
+          "matching_unknown_witness": 113,
+          "models": 113,
+          "predicted_unknown": 113,
+          "unknown_D": 20,
+          "unknown_D_certified": 1,
+          "unknown_certified": 1
+        },
+        "non_susy_z6_ii": {
+          "D": 3,
+          "certified": 29,
+          "matching_native_verified": 29,
+          "matching_unknown_witness": 59,
+          "models": 88,
+          "predicted_unknown": 59,
+          "predicted_verified": 29,
+          "unknown_D": 3,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z6_ii_2_1": {
+          "D": 3,
+          "certified": 0,
+          "matching_unknown_witness": 98,
+          "models": 98,
+          "predicted_unknown": 98,
+          "unknown_D": 3,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        },
+        "non_susy_z6_ii_3_1": {
+          "D": 0,
+          "certified": 0,
+          "matching_unknown_witness": 101,
+          "models": 101,
+          "predicted_unknown": 101,
+          "unknown_D": 0,
+          "unknown_D_certified": 0,
+          "unknown_certified": 0
+        }
+      },
+      "counts": {
+        "D": 1738,
+        "certified": 20948,
+        "matching_native_verified": 20946,
+        "matching_unknown_witness": 654,
+        "models": 21600,
+        "predicted_unknown": 654,
+        "predicted_verified": 20946,
+        "unknown_D": 55,
+        "unknown_D_certified": 1,
+        "unknown_certified": 2
+      },
+      "statuses": [
+        [
+          "unknown",
+          "unsupported",
+          "unsupported_wilson_phase",
+          654
+        ],
+        [
+          "verified",
+          null,
+          null,
+          20946
+        ]
+      ],
+      "unique_unknown_keys": 495
+    }
+  },
+  "previously_consistent_now_unsupported": [
+    {
+      "background": "non_susy_z3xz3_2_1",
+      "key": "405d3714b7dfff1ca39a352773b348a208c3c1c305235bd1f6917e1bbd8ce7c8",
+      "old_label": "other",
+      "old_stable": true,
+      "phase": "collection",
+      "relation": 6,
+      "run": "D-uniform_random-2200",
+      "slot": 1,
+      "slots": [
+        3,
+        4,
+        1
+      ],
+      "value": {
+        "den": 3,
+        "num": -194
+      }
+    },
+    {
+      "background": "non_susy_z3xz3_2_1",
+      "key": "549a5ca2547feb57e4851dbb2bcf9ab39f1fc47398a98cd76ce11baa9ff26e6d",
+      "old_label": "other",
+      "old_stable": true,
+      "phase": "collection",
+      "relation": 6,
+      "run": "D-uniform_random-2200",
+      "slot": 2,
+      "slots": [
+        3,
+        4,
+        2
+      ],
+      "value": {
+        "den": 3,
+        "num": -86
+      }
+    },
+    {
+      "background": "non_susy_z3xz3_4_1",
+      "key": "b4eb78f35d82a0a5b218d73849add6576a28cc60dedb1978760d3c80549100a2",
+      "old_label": "other",
+      "old_stable": true,
+      "phase": "collection",
+      "relation": 6,
+      "run": "D-uniform_random-2200",
+      "slot": 1,
+      "slots": [
+        3,
+        6,
+        7,
+        8,
+        1
+      ],
+      "value": {
+        "den": 3,
+        "num": -460
+      }
+    },
+    {
+      "background": "non_susy_z3xz3_4_1",
+      "key": "45d713be484060b7dba168abe91b91cd3a004483255742469e89a3514390d8cf",
+      "old_label": "other",
+      "old_stable": true,
+      "phase": "collection",
+      "relation": 6,
+      "run": "D-uniform_random-2200",
+      "slot": 1,
+      "slots": [
+        3,
+        6,
+        7,
+        8,
+        1
+      ],
+      "value": {
+        "den": 3,
+        "num": -604
+      }
+    },
+    {
+      "background": "non_susy_z3xz3_4_1",
+      "key": "a58c3ad7219c5b9c16c24f52f34e415801d4c692e58eb16fe002e6de520ca13c",
+      "old_label": "other",
+      "old_stable": true,
+      "phase": "collection",
+      "relation": 6,
+      "run": "D-uniform_random-2200",
+      "slot": 1,
+      "slots": [
+        3,
+        6,
+        7,
+        8,
+        1
+      ],
+      "value": {
+        "den": 3,
+        "num": -2920
+      }
+    },
+    {
+      "background": "non_susy_z3xz3_wl",
+      "key": "ce14c86637712d4feaa41c341127d20e81d2e979c4dbe384c3482f74b69535ae",
+      "old_label": "other",
+      "old_stable": true,
+      "phase": "collection",
+      "relation": 8,
+      "run": "D-uniform_random-2200",
+      "slot": 1,
+      "slots": [
+        5,
+        6,
+        1
+      ],
+      "value": {
+        "den": 3,
+        "num": -166
+      }
+    },
+    {
+      "background": "non_susy_z3xz3_wl",
+      "key": "37c99c1e592acebdc39ab1621e6c025684e1d57cbd1d2b10027d286e9df4b60e",
+      "old_label": "other",
+      "old_stable": true,
+      "phase": "collection",
+      "relation": 8,
+      "run": "D-uniform_random-2200",
+      "slot": 1,
+      "slots": [
+        5,
+        6,
+        1
+      ],
+      "value": {
+        "den": 3,
+        "num": -182
+      }
+    },
+    {
+      "background": "non_susy_z3xz3_4_1",
+      "key": "8432d199f5b1d82e5211b3ae010f663574430c2558546287a2858cf9bd43af6e",
+      "old_label": "other",
+      "old_stable": true,
+      "phase": "evaluation",
+      "relation": 6,
+      "run": "D-bandit_initial-2202",
+      "slot": 2,
+      "slots": [
+        3,
+        6,
+        7,
+        8,
+        2
+      ],
+      "value": {
+        "den": 3,
+        "num": 982
+      }
+    },
+    {
+      "background": "non_susy_z3xz3_wl",
+      "key": "59530f7b9f61ea541dee72ca8f8c5bdf81912dcfe669c29e058c6d03da12e57a",
+      "old_label": "D",
+      "old_stable": true,
+      "phase": "evaluation",
+      "relation": 8,
+      "run": "D-bandit_updated-2204",
+      "slot": 1,
+      "slots": [
+        5,
+        6,
+        1
+      ],
+      "value": {
+        "den": 3,
+        "num": 310
+      }
+    }
+  ],
+  "scope": "Embedding preflight only. Fresh records counted once per run and background. No spectrum recomputation.",
+  "version": "0.2.0",
+  "wheel_sha256": "fd3487e1636a7b7be234101859bb247ec00e321d0c6b61e69e1b3d22417190cd"
+}

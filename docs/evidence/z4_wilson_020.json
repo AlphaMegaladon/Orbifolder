@@ -1,0 +1,1589 @@
+{
+  "protocol": {
+    "source_run": "z4_point_group_transfer_020",
+    "selection": "For each of 12 jobs, select one sample per archive consistency status (0,1), preferring the requested algebra, then the lexicographically smallest canonical key. This is a stratified diagnostic, not a population estimate.",
+    "cpp_original": "Unmodified non-SUSY oracle with original catalogue Geometry_Z4_1_1.txt. Full fraction inputs recorded for each sample.",
+    "cpp_relations_omitted": "Same binary and model input. In a separate copy of the geometry only the identical WLs section (1 2; 3 4) was set to none. All six output Wilson vectors and three shifts were checked against the exact input. This diagnostic is not an acceptance by the stock catalogue.",
+    "cpp_equalized": "Stock geometry, same shifts, W2 replaced by W1 and W4 by W3. These are separate control models with potentially different spectra. native_equalized is an independent 0.2.0 recomputation of the modified embedding.",
+    "witnesses": "From C++ diagnostic rational traces: record first violation in each category (odd SU(2) doublets; nonzero nonabelian cubic trace; mixed universality, 12 tr(l(rep) Q_i) = tr Q_i at AddFactor=1). Absence of witnesses is not an exhaustive independent anomaly certificate.",
+    "oracle_binary_sha256": "ea44c422eeba9edab004d9068b077f141f2f850e82f0bf989c67a8181705308b",
+    "oracle_source_sha256": "04eec1d7f00ef1d3672fc06f9c0eefa99df7ad1f64175ab560c3323b577a208c",
+    "geometry_sha256": "4a777238308f4d7c4a73f99fb79d46208c787d3c1d697a3ce341d0b6e1665498",
+    "diagnostic_geometry_sha256": "e45c0c042cbaf142c7b01715f2d93c6899cbff26fd3412cc7046db0d3b882cb2"
+  },
+  "counts": {
+    "seen": 30000,
+    "literal_both": 0,
+    "modulo_both": 30000
+  },
+  "sample": [
+    {
+      "job": "D-uniform_random-2053",
+      "key": "00574a84b127064e358f3dc7d48084b2e96486928fecd3d0325048c958100fb1",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 614,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 614,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 822,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 822,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n7/2 -17/4 -11/2 1 0 -6 5/4 3/2 -5/4 -9/2 3/2 1 3/2 -15/4 15/4 -1/4\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-2 -6 9/2 -6 -3 -3 2 3/2 -5 3 -3 1 0 6 -5/2 -1/2\n9/2 -3/2 5 -1/2 -9/2 1/2 1/2 0 1/2 17/2 -11/2 1/2 -3/2 -9/2 2 1\n-7/4 31/4 -25/4 5/4 21/4 -13/4 5/4 -1/4 -11/4 -7/4 5/4 7/4 3/4 27/4 -9/4 -7/4\n-3/4 -37/4 23/4 -27/4 -3/4 15/4 -11/4 3/4 13/4 1/4 -3/4 -25/4 -1/4 3/4 -9/4 5/4\n1/2 5/2 -9/2 -1/2 9/2 1/2 -1/2 -1/2 17/2 -5/2 -9/2 7/2 -5/2 -9/2 1/2 3/2\n5/4 21/4 -13/4 1/4 -19/4 -3/4 7/4 5/4 7/4 -17/4 -5/4 -9/4 -9/4 3/4 3/4 3/4\nend model\n",
+      "cpp_trace_witnesses": {
+        "witten": {
+          "label": "1-th gauge group factor A1: #(doublets)",
+          "doublets": "23"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A1) Q_1",
+          "trace": "181/24",
+          "gravity": "212/3"
+        }
+      }
+    },
+    {
+      "job": "D-uniform_random-2053",
+      "key": "d1ee6f2eee4b2a1c3e00bae8ca18dfb3abd560588fe130ffb65f275cee2f69b2",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 778,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 778,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 778,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 778,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n23/8 -63/8 9/8 -1/8 -45/8 9/8 -27/8 15/8 15/8 -3/8 23/8 -15/8 -25/8 39/8 -21/8 3/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n17/4 7/4 9/4 -27/4 7/4 5/4 -9/4 3/4 15/4 7/4 -1/4 3/4 -11/4 5/4 -7/4 1/4\n21/4 3/4 -15/4 5/4 -13/4 -3/4 -17/4 7/4 7/4 3/4 15/4 3/4 -23/4 25/4 -7/4 -3/4\n-11/2 1/2 -1/2 13/2 -3/2 9/2 -5/2 -3/2 9/2 -7/2 7/2 1/2 -3/2 -3/2 -5/2 1/2\n-1 1 -4 2 6 4 -2 -2 -1 7 -5 9 -3 0 5 -2\n7/2 5/2 2 -7/2 13/2 -5/2 9/2 -2 3/2 -1 11/2 -9/2 7/2 -5/2 3 -1/2\n15/4 7/4 7/4 9/4 1/4 -11/4 13/4 -5/4 -11/4 29/4 -3/4 7/4 -7/4 15/4 -3/4 -3/4\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "D-uniform_random-2054",
+      "key": "0196d21c3eb3f36a34b38050fb9c010dd1c88487f0b4a1f376fd718b0ffba477",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 590,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 590,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 710,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 710,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n25/8 15/8 19/8 -45/8 7/8 -13/8 19/8 5/8 -3/8 -25/8 9/8 -35/8 -15/8 11/8 -1/8 3/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n5/4 5/4 -15/4 7/4 -11/4 9/4 -13/4 5/4 23/4 -3/4 5/4 -3/4 -5/4 17/4 -11/4 1/4\n-11/4 17/4 -11/4 -5/4 -7/4 5/4 3/4 1/4 -9/4 29/4 -3/4 13/4 27/4 -11/4 9/4 -7/4\n-1 -4 2 1/2 -1 1/2 -1 0 2 4 -1 17/2 -9/2 3 4 -2\n-3 2 -3 9/2 0 5/2 -2 -1 3 -2 3 -15/2 11/2 -3 -2 1\n-29/4 3/4 23/4 1/4 -7/4 1/4 13/4 -5/4 9/4 -33/4 -5/4 11/4 -13/4 -1/4 11/4 1/4\n-7/2 -3/2 9/2 11/2 -9/2 15/2 -5/2 -3/2 -1/2 1/2 3/2 15/2 -5/2 -3/2 9/2 -3/2\nend model\n",
+      "cpp_trace_witnesses": {
+        "witten": {
+          "label": "1-th gauge group factor A1: #(doublets)",
+          "doublets": "13"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A1) Q_1",
+          "trace": "19/12",
+          "gravity": "45/2"
+        }
+      }
+    },
+    {
+      "job": "D-uniform_random-2054",
+      "key": "bf4af35f4102eaebee4aef375903eceb624e8111e82459d5b0ce8d688bf8b180",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 886,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 886,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 886,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 886,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n45/8 7/8 -15/8 5/8 -9/8 -51/8 23/8 3/8 7/8 23/8 -39/8 3/8 29/8 -9/8 -35/8 9/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n3/2 15/2 1/2 3/2 -3/2 5/2 3/2 -3/2 -3/2 -11/2 9/2 1/2 -1/2 -9/2 7/2 -1/2\n-7/2 1/2 3/2 1/2 -13/2 15/2 -7/2 -1/2 -5/2 1/2 9/2 7/2 -1/2 5/2 -1/2 -3/2\n3 -2 -1 -3/2 3 1/2 3/2 -1/2 1 9/2 -3/2 -1/2 1 7/2 -2 0\n5/2 -5/2 7/2 0 11/2 4 0 -2 5/2 -5 3 -6 7/2 -5 -1/2 3/2\n-7/4 13/4 -7/4 -3/4 -13/4 9/4 -17/4 5/4 29/4 3/4 -9/4 11/4 -29/4 11/4 -7/4 3/4\n-11/4 11/4 -9/4 -7/4 -27/4 -1/4 3/4 5/4 23/4 -9/4 -3/4 -1/4 15/4 -29/4 11/4 1/4\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "D-uniform_random-2055",
+      "key": "0144e5b0f752318e63bd839a0e57fdd9089c68a3b3c1c8a11cdc800b9027d575",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 846,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 846,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 1066,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 1066,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-23/8 7/8 49/8 -13/8 33/8 -35/8 43/8 -13/8 19/8 21/8 -53/8 45/8 -1/8 -61/8 21/8 5/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n2 -15/2 -5/2 7/2 -7 1/2 0 1 -3/2 11/2 -1 -1/2 3/2 2 -2 0\n2 -3/2 -7/2 1/2 6 1/2 -1 -1 -11/2 -5/2 0 1/2 9/2 -1 3 -1\n13/4 -7/4 21/4 -25/4 13/4 -3/4 5/4 -1/4 13/4 -27/4 9/4 9/4 11/4 -19/4 5/4 -1/4\n-5/4 -5/4 -5/4 9/4 -1/4 -13/4 3/4 1/4 19/4 -21/4 3/4 3/4 21/4 7/4 -5/4 -3/4\n-17/4 -1/4 9/4 -5/4 13/4 5/4 -3/4 -1/4 13/4 -11/4 -19/4 9/4 9/4 -17/4 1/4 3/4\n4 2 -1 6 2 1 0 -2 0 7 -1 4 1 3 2 -2\nend model\n",
+      "cpp_trace_witnesses": {
+        "mixed_universal": {
+          "label": "tr l(rep. of A1) Q_1",
+          "trace": "43/6",
+          "gravity": "290/3"
+        }
+      }
+    },
+    {
+      "job": "D-uniform_random-2055",
+      "key": "79f6a727ec479472dd4460d2b7372bf40a4b11d43835b8b4c06afb20be30ba82",
+      "actual_label": "other",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A1",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 642,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A1",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 642,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A1",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 642,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A1",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 642,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-7/4 1/2 5/2 15/4 13/4 1/4 5/4 -7/4 7/4 1/2 -2 -3/4 5/4 -1/2 5/2 -3/4\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n5 1 -4 -2 2 -1 -4 1 -1 8 -3 -1 2 0 4 -1\n-2 1 2 -6 4 -5 1 1 -4 6 -4 5 3 -1 0 -1\n9/2 -9/2 3/2 1/2 3/2 5/2 -3/2 -1/2 7/2 -1/2 1/2 -5/2 -5/2 5/2 -9/2 3/2\n-5/2 -9/2 1/2 5/2 -1/2 -9/2 7/2 -1/2 17/2 -3/2 -11/2 -1/2 -5/2 1/2 -1/2 3/2\n-11/4 -15/4 9/4 -3/4 13/4 3/4 -1/4 -3/4 -1/4 -25/4 -9/4 -9/4 23/4 -13/4 -17/4 7/4\n-13/4 11/4 27/4 -17/4 21/4 -11/4 19/4 -5/4 -1/4 -15/4 -27/4 5/4 1/4 -11/4 5/4 3/4\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "D-uniform_xlstm-2053",
+      "key": "00118d26b1fda2a9d6cf055cacf406ae6c92a9030f3e047dd7fef2842b9ddf17",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 642,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 642,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 802,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 802,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n7/8 21/8 -17/8 29/8 -47/8 -29/8 19/8 9/8 -11/8 -1/8 -3/8 -5/8 -9/8 21/8 -33/8 5/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-4 4 -5/2 1 2 -11/2 2 0 4 -1 0 -2 -3 5 -7/2 1/2\n-13/2 -5/2 5 7/2 -9/2 7 -3/2 -3/2 -5/2 9/2 -15/2 3/2 5/2 -5/2 -3 1\n-11/2 11/2 -1/2 -2 4 -3/2 2 -1 4 5 -3 2 -2 7 -2 -1\n1/2 7/2 -5/2 3 1 13/2 -1 -2 -1 2 0 0 0 6 -3 0\n0 -9 7/2 -5 0 -9/2 3/2 3/2 1/2 -11 9/2 -5 -1 -4 1/2 3/2\n9/2 3/2 -9/2 9/2 -1/2 -17/2 3/2 3/2 -11/2 7/2 7/2 5/2 1/2 -1/2 3/2 -3/2\nend model\n",
+      "cpp_trace_witnesses": {
+        "mixed_universal": {
+          "label": "tr l(rep. of A1) Q_1",
+          "trace": "1",
+          "gravity": "24"
+        }
+      }
+    },
+    {
+      "job": "D-uniform_xlstm-2053",
+      "key": "615f9cc760376af5ce906a8cd4b5f8b8b1a8d2c630ae6ec5cc8f7d83e2751778",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 838,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 838,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 838,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 838,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-23/8 23/8 43/8 19/8 5/8 3/8 -15/8 -7/8 21/8 11/8 -63/8 29/8 -3/8 -3/8 -33/8 9/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-1/2 -4 -4 -3/2 11/2 -3 -2 1/2 -2 -1/2 -4 11/2 -1 9/2 0 -3/2\n1 3/2 9/2 -1 -1 -3/2 -7/2 1 -1/2 -4 11/2 1 -7/2 4 -1/2 -1\n7/4 -33/4 1/4 3/4 -11/4 3/4 -17/4 7/4 -9/4 3/4 15/4 5/4 -13/4 -1/4 -11/4 3/4\n-23/4 -3/4 15/4 -7/4 7/4 9/4 17/4 -7/4 1/4 1/4 9/4 -9/4 -11/4 9/4 11/4 -3/4\n3/2 15/2 3/2 3/2 -3/2 3/2 3/2 -3/2 3/2 3/2 3/2 -7/2 7/2 -11/2 -1/2 3/2\n-1 -1/2 -1/2 -3/2 -3/2 11/2 -1 -1/2 -7/2 -9/2 5/2 1/2 -4 -5/2 -1/2 1\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "D-uniform_xlstm-2054",
+      "key": "0182c5781a32dd01303fde6f09b74d8f6c71a7a81a5093a2a5ed17dc068ac44a",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 534,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 534,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 822,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 822,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n3/2 5/4 3/2 17/4 -4 7/4 19/4 -3/2 0 3/2 6 -1/4 -1/2 1/2 3/4 -1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-13/2 0 4 -1 11/2 -1/2 5/2 -2 1/2 3/2 9/2 -2 0 -5/2 -2 1\n8 -3/2 -9/2 1/2 -4 3 -3 3/2 3 -9 3 -9/2 7/2 -5 -3/2 3/2\n9/4 1/4 13/4 -3/4 5/4 17/4 -11/4 -3/4 -1/4 3/4 3/4 -17/4 -13/4 25/4 -19/4 3/4\n15/4 -1/4 -17/4 3/4 3/4 -5/4 -13/4 3/4 17/4 1/4 -23/4 13/4 -11/4 -5/4 -5/4 5/4\n-3/2 -5 -6 3/2 3 -3/2 -7/2 1 3/2 17/2 -4 9/2 3 -7/2 2 -1\n-1/2 -13/2 -3/2 13/2 3/2 -1/2 -5/2 -1/2 1/2 5/2 -15/2 3/2 -3/2 -9/2 3/2 3/2\nend model\n",
+      "cpp_trace_witnesses": {
+        "witten": {
+          "label": "1-th gauge group factor A1: #(doublets)",
+          "doublets": "13"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A1) Q_1",
+          "trace": "59/12",
+          "gravity": "56"
+        }
+      }
+    },
+    {
+      "job": "D-uniform_xlstm-2054",
+      "key": "33d4fee4388e1d08d48553f62127908c00c11d51ab64f4551b969d092c336389",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 982,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 982,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 982,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 982,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n9/4 9/2 -3/4 1/2 -2 15/4 -13/4 0 -2 7/2 11/2 5/2 -3 15/4 1/2 -7/4\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-3/4 23/4 -1/4 7/4 -13/4 21/4 -5/4 -1/4 7/4 11/4 9/4 9/4 -11/4 3/4 9/4 -5/4\n19/4 -11/4 21/4 -11/4 -19/4 27/4 -15/4 1/4 1/4 5/4 -5/4 -13/4 23/4 5/4 -5/4 -3/4\n-3/2 7/2 -3/2 2 7/2 -5 2 0 13/2 -11/2 5 -2 1/2 -6 1/2 1\n-1/2 1/2 5/2 3 -1/2 -1 5 -2 -7/2 -3/2 4 -1 -5/2 4 -1/2 -1\n4 -1 0 3 0 0 0 0 5 5 -2 5 0 4 -1 -2\n-3/2 -1/2 -5/2 -15/2 9/2 -9/2 -3/2 3/2 5/2 13/2 -3/2 -9/2 -3/2 3/2 -9/2 3/2\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "D-uniform_xlstm-2055",
+      "key": "01323011b10ef317280dcba07f13e8d63bcbb302827927ea14bfcc2f7cf9bdcd",
+      "actual_label": "D",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 610,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 610,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 842,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1"
+        ],
+        "u1": 13,
+        "massless": 842,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n27/8 21/8 21/8 27/8 -35/8 35/8 -1/8 -7/8 -55/8 -35/8 43/8 -19/8 39/8 31/8 -23/8 -9/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n5/4 21/4 -7/4 -5/4 -11/4 -13/4 -1/4 7/4 -9/4 -1/4 11/4 5/4 -11/4 15/4 -1/4 -1/4\n13/4 13/4 -7/4 -13/4 5/4 7/4 -17/4 3/4 7/4 -37/4 -9/4 9/4 -3/4 -13/4 -17/4 7/4\n-23/4 13/4 -9/4 -3/4 13/4 -17/4 15/4 -1/4 -9/4 7/4 -19/4 27/4 -7/4 -5/4 -13/4 3/4\n-15/4 -15/4 3/4 -3/4 -15/4 3/4 3/4 3/4 11/4 11/4 9/4 3/4 -15/4 -5/4 -1/4 3/4\n-9/2 -5/2 -7/2 -3/2 9/2 -9/2 -3/2 3/2 11/2 -5/2 7/2 -1/2 -3/2 -13/2 1/2 3/2\n5/2 15/2 -7/2 -1 -5/2 -1 -1 1 -3/2 3/2 3/2 0 3/2 2 -2 0\nend model\n",
+      "cpp_trace_witnesses": {
+        "mixed_universal": {
+          "label": "tr l(rep. of A1) Q_1",
+          "trace": "5",
+          "gravity": "317/6"
+        }
+      }
+    },
+    {
+      "job": "D-uniform_xlstm-2055",
+      "key": "0858eb0f0c8007fe3739f18ca21b8562226a16e9367f766d71ab23249b01b659",
+      "actual_label": "E",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 736,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 736,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 736,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 736,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-41/8 -25/8 45/8 -17/8 -17/8 31/8 -9/8 -3/8 5/8 29/8 -19/8 41/8 5/8 5/8 -3/8 -11/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-1/2 15/2 -4 7/2 -5 -1/2 3 0 -2 -3/2 5 -9/2 9/2 -6 5/2 0\n-1/2 5/2 3 -3/2 -4 9/2 -2 0 1 -9/2 -2 -11/2 3/2 0 -3/2 1\n19/4 11/4 1/4 11/4 -19/4 9/4 1/4 -1/4 -11/4 -11/4 -19/4 9/4 -15/4 5/4 -17/4 7/4\n-11/4 5/4 11/4 -3/4 7/4 3/4 -1/4 -3/4 3/4 -9/4 23/4 -17/4 -1/4 7/4 9/4 -3/4\n-5 2 2 0 5 1 -1 -2 0 -2 -4 2 -4 5 -4 1\n-9/2 15/2 -9/2 9/2 3/2 3/2 3/2 -3/2 -15/2 -3/2 3/2 9/2 3/2 -3/2 9/2 -3/2\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "E-uniform_random-2053",
+      "key": "045e5be87628db8ce096285a6e2cb89eb50a7d13810a3f760baed7d71200ed2c",
+      "actual_label": "E",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 492,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 492,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 648,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 648,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n11/8 -67/8 7/8 21/8 -15/8 -19/8 -7/8 5/8 -7/8 -47/8 35/8 -5/8 7/8 -9/8 39/8 -9/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n3/2 -21/2 -1/2 5/2 3/2 -3/2 -3/2 1/2 1/2 -15/2 -7/2 7/2 -9/2 5/2 -3/2 1/2\n-3 1 1 2 -1 1 0 -1 0 4 -1 0 5 -2 4 -2\n1 2 5 -3 5/2 -1 -3/2 0 -3 6 3 1 3/2 -1 1/2 -1\n7/2 -5/2 7/2 -15/2 3 -5/2 -2 3/2 -5/2 -7/2 7/2 1/2 2 -13/2 4 -1/2\n-5/4 23/4 -7/4 27/4 7/4 1/4 -3/4 -7/4 -1/4 -15/4 -7/4 1/4 -5/4 1/4 -3/4 5/4\n0 3 5 -3 3 -4 0 0 1 -2 1 -4 4 -2 -3 1\nend model\n",
+      "cpp_trace_witnesses": {
+        "gauge_cubic": {
+          "label": "1-th gauge group factor A2: tr cubic",
+          "trace": "2"
+        },
+        "witten": {
+          "label": "4-th gauge group factor A1: #(doublets)",
+          "doublets": "15"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A2) Q_1",
+          "trace": "33/4",
+          "gravity": "78"
+        }
+      }
+    },
+    {
+      "job": "E-uniform_random-2053",
+      "key": "6eebd5efc663ef6c065d0d1b933d3cdbc082a4798d416fcc0d22d7ebfeea4b9b",
+      "actual_label": "E",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 688,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 688,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 688,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 688,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n13/4 -5 23/4 -17/4 -7/4 5/2 2 -1/2 11/4 -11/4 5/4 25/4 -7/4 13/4 2 -3/2\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 6 -6 7 0 -1 1 -1 -1 5 -4 0 -1 -2 0 1\n-3/2 3/2 1/2 -7/2 3/2 15/2 -5/2 -3/2 -1/2 13/2 -13/2 1/2 11/2 -5/2 3/2 -1/2\n5/4 -13/4 -21/4 11/4 -11/4 -5/4 -7/4 5/4 -11/4 -31/4 11/4 9/4 -19/4 -15/4 3/4 5/4\n-5/4 -23/4 9/4 -15/4 -9/4 -3/4 -1/4 3/4 -17/4 -1/4 1/4 3/4 -13/4 15/4 -15/4 3/4\n-1/2 -3/2 -1/2 -3/2 -1 1/2 1/2 1 -9/2 -9/2 1/2 7/2 -5 13/2 -2 -1/2\n6 -2 -3 -4 2 3 -5 1 -4 1 2 -5 3 2 0 -1\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "E-uniform_random-2054",
+      "key": "0b009cda84dcdf62588deec3375fa992b7425f2d0a3daf6e6c1216c1c3f001f9",
+      "actual_label": "E",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 624,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 624,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 736,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 736,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n1/4 5/4 -7/2 -3 -3/2 -1/2 -1/4 7/4 1 5 -5 1 9/2 -3/4 -2 -1/4\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-29/4 25/4 3/4 3/4 5/4 11/4 -3/4 -7/4 1/4 1/4 -11/4 13/4 -1/4 17/4 5/4 -5/4\n-3/4 -5/4 5/4 25/4 -1/4 -11/4 19/4 -5/4 3/4 -9/4 11/4 -5/4 17/4 15/4 -9/4 -3/4\n-9/2 3/2 -3/2 -3/2 -7/2 11/2 -9/2 1/2 7/2 13/2 -17/2 5/2 -7/2 -3/2 -1/2 3/2\n-7/2 1/2 1/2 7/2 -7/2 -1/2 7/2 -1/2 -3/2 5/2 -5/2 3/2 -1/2 -9/2 -5/2 3/2\n1/2 5 -7 3 1/2 2 -9/2 1/2 -5/2 2 -2 2 -5/2 0 -11/2 3/2\n7/2 -1/2 -5/2 7/2 -5/2 -1/2 3/2 -1/2 -15/2 11/2 -5/2 7/2 5/2 -3/2 3/2 -3/2\nend model\n",
+      "cpp_trace_witnesses": {
+        "gauge_cubic": {
+          "label": "1-th gauge group factor A2: tr cubic",
+          "trace": "1"
+        },
+        "witten": {
+          "label": "2-th gauge group factor A1: #(doublets)",
+          "doublets": "25"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A2) Q_1",
+          "trace": "17/2",
+          "gravity": "286/3"
+        }
+      }
+    },
+    {
+      "job": "E-uniform_random-2054",
+      "key": "1acfc8d52481f480dee3092f4e2cea9aa2dcbf619406423ae832e86dbcc2357f",
+      "actual_label": "other",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A2"
+        ],
+        "u1": 11,
+        "massless": 852,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A2"
+        ],
+        "u1": 11,
+        "massless": 852,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A2"
+        ],
+        "u1": 11,
+        "massless": 852,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A2"
+        ],
+        "u1": 11,
+        "massless": 852,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-13/8 15/8 -31/8 -43/8 -13/8 17/8 -23/8 15/8 -9/8 -31/8 -29/8 3/8 3/8 -51/8 -1/8 15/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-1/2 -9/2 1 -3 6 3/2 -3 -1/2 -7 -7/2 7 -2 -1/2 5 3/2 -3/2\n-4 3 -15/2 13/2 -1/2 -6 7/2 0 -5/2 -2 1/2 -7/2 -4 -1/2 2 1\n-5 5 -1 4 -1 5 1 -2 6 -5 1 -2 2 0 -5 1\n-3/2 -11/2 9/2 3/2 5/2 -3/2 -3/2 -1/2 1/2 7/2 -5/2 -3/2 5/2 -7/2 7/2 -1/2\n-3/2 1 9/2 0 2 -7/2 5 -3/2 -2 9/2 -5 0 2 -13/2 -1/2 3/2\n-4 3 1 -2 7 -2 0 -1 0 -3 2 2 0 -2 4 -1\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "E-uniform_random-2055",
+      "key": "068fecb9c4befed65a27fd1e8c4ef02cbb54c57f0e9f865941073443f46819c6",
+      "actual_label": "E",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 454,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 454,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 672,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 672,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-11/8 13/8 5/8 -1/8 5/8 -11/8 -15/8 7/8 33/8 25/8 25/8 1/8 23/8 5/8 -11/8 -9/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-4 7 0 3 6 2 -2 -2 -2 9 4 3 -3 0 5 -2\n0 1 -2 4 7 2 -2 -2 -5 2 -4 -1 1 2 -1 0\n-9/4 19/4 -15/4 17/4 -5/4 23/4 -9/4 -5/4 3/4 11/4 25/4 11/4 -5/4 -3/4 17/4 -7/4\n15/4 15/4 1/4 -3/4 -1/4 3/4 -17/4 3/4 -17/4 -5/4 21/4 -1/4 15/4 -7/4 21/4 -7/4\n4 -1 1 7 -4 2 2 -1 0 4 -2 0 3 1 -2 0\n-17/4 1/4 -13/4 -7/4 7/4 11/4 11/4 -5/4 11/4 -29/4 17/4 -9/4 -33/4 21/4 -21/4 7/4\nend model\n",
+      "cpp_trace_witnesses": {
+        "gauge_cubic": {
+          "label": "1-th gauge group factor A2: tr cubic",
+          "trace": "-5"
+        },
+        "witten": {
+          "label": "2-th gauge group factor A1: #(doublets)",
+          "doublets": "23"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A2) Q_1",
+          "trace": "4/3",
+          "gravity": "110/3"
+        }
+      }
+    },
+    {
+      "job": "E-uniform_random-2055",
+      "key": "25ef968d360dbbc7393c29df7e51bc64adf27444f1c09f30a341e7bc48a327ad",
+      "actual_label": "other",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "u1": 7,
+        "massless": 598,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "u1": 7,
+        "massless": 598,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "u1": 7,
+        "massless": 598,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A1",
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "u1": 7,
+        "massless": 598,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n27/8 -15/8 57/8 -31/8 29/8 -5/8 31/8 -13/8 1/8 49/8 -41/8 39/8 -11/8 1/8 -1/8 -1/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-4 3 -7 5 -6 1 -1 1 0 2 6 4 -5 4 3 -2\n-5 -2 -1 1 0 6 -2 -1 -2 1 -3 0 7 0 -2 -1\n3 -9 4 -7 0 5 -5 1 5 1 -6 2 -4 0 1 1\n-4 -5 6 -8 0 -2 2 1 0 3 4 3 0 2 -1 -1\n-3 -1 -1/2 5/2 -5/2 7/2 -4 0 -11/2 -7/2 2 5/2 -3/2 3 1 -1\n-1 -1 3 -5 1 0 -4 1 -2 2 0 -2 -1 1 -5 1\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "E-uniform_xlstm-2053",
+      "key": "01dadce6e41a183871661401845b38870f5bbc550c880d25997ca311bd61c0ae",
+      "actual_label": "E",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 516,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 516,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 656,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 656,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n25/8 39/8 -57/8 25/8 -9/8 -35/8 -13/8 13/8 9/8 27/8 15/8 15/8 -23/8 1/8 -3/8 -1/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n7/2 9/2 -5/2 -7/2 -3 -5/2 1 3/2 -7 0 1 11/2 -2 -1 5/2 -1\n0 7 1 0 7/2 2 7/2 -2 9/2 11/2 -1/2 -7 9/2 -13/2 3 1/2\n9/2 -1/2 1/2 5/2 -3/2 -5/2 -9/2 3/2 9/2 -7/2 13/2 -3/2 5/2 9/2 -3/2 -3/2\n0 -1 4 1 -7 0 3 0 3 -1 -8 2 -4 5 -4 1\n9/4 -3/4 -9/4 25/4 -19/4 21/4 -9/4 -3/4 9/4 3/4 -21/4 3/4 27/4 3/4 -9/4 -3/4\n-9/2 -9/2 9/2 -3/2 -3/2 -3/2 -9/2 3/2 -7/2 -7/2 9/2 9/2 -9/2 3/2 9/2 -3/2\nend model\n",
+      "cpp_trace_witnesses": {
+        "gauge_cubic": {
+          "label": "1-th gauge group factor A2: tr cubic",
+          "trace": "1"
+        },
+        "witten": {
+          "label": "2-th gauge group factor A1: #(doublets)",
+          "doublets": "15"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A2) Q_1",
+          "trace": "43/8",
+          "gravity": "169/3"
+        }
+      }
+    },
+    {
+      "job": "E-uniform_xlstm-2053",
+      "key": "024ac305fb8ae806a5fb8f84557376f0195ef94d0d3b60e6e748d35bbe08ebad",
+      "actual_label": "other",
+      "archived": {
+        "factors": [
+          "A2",
+          "A2",
+          "A2",
+          "A3"
+        ],
+        "u1": 7,
+        "massless": 544,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A2",
+          "A2",
+          "A2",
+          "A3"
+        ],
+        "u1": 7,
+        "massless": 544,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A2",
+          "A2",
+          "A2",
+          "A3"
+        ],
+        "u1": 7,
+        "massless": 544,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A2",
+          "A2",
+          "A2",
+          "A3"
+        ],
+        "u1": 7,
+        "massless": 544,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n11/8 -69/8 -9/8 51/8 -51/8 63/8 -31/8 -1/8 -3/8 3/8 -27/8 -35/8 -17/8 -5/8 -13/8 13/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-23/4 -5/4 -15/4 7/4 1/4 15/4 -7/4 -1/4 19/4 7/4 -5/4 29/4 7/4 -5/4 1/4 -5/4\n-29/4 -7/4 31/4 -19/4 31/4 5/4 -1/4 -7/4 5/4 17/4 25/4 -25/4 29/4 -7/4 -1/4 -3/4\n-7/2 -7/2 11/2 -9/2 9/2 3/2 3/2 -3/2 -7/2 1/2 -3/2 11/2 -9/2 13/2 -3/2 -3/2\n11/2 -5/2 7/2 -7/2 -7/2 1/2 3/2 1/2 -9/2 15/2 1/2 5/2 3/2 3/2 -3/2 -3/2\n-5/2 -1/2 -3/2 -3/2 15/2 -9/2 9/2 -3/2 -9/2 -9/2 9/2 9/2 -3/2 -1/2 7/2 -3/2\n-2 2 1 -4 6 0 -3 0 -4 -2 1 -2 1 4 1 -1\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "E-uniform_xlstm-2054",
+      "key": "04bd404c8c77db9a9c5d95e328dd963f4e35be35776867f749662788657a4ae3",
+      "actual_label": "E",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 560,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 560,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 888,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 888,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n51/8 -59/8 -11/8 -3/8 13/8 -55/8 9/8 15/8 -23/8 9/8 1/8 11/8 65/8 -17/8 15/8 -13/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n1/2 3/2 7/2 -5/2 -9/2 5 -7/2 1 -9/2 1/2 -2 1/2 -1 5/2 7/2 -3/2\n6 -1 -2 -5 -1 3/2 -3 3/2 0 -9 1/2 1 1/2 -1 2 0\n-3 -5/2 -3 -7/2 5/2 -11/2 2 1 2 0 -4 -7/2 -5/2 1 -3/2 3/2\n-3 3/2 -1 13/2 -5/2 3/2 -3 0 2 -1 2 3/2 -1/2 2 9/2 -3/2\n-3/2 19/2 5/2 -3/2 9/2 3/2 -3/2 -3/2 -9/2 -1/2 1/2 5/2 1/2 7/2 -1/2 -3/2\n3 -6 6 -6 5 -5 3 0 6 -7 5 -7 2 2 -4 1\nend model\n",
+      "cpp_trace_witnesses": {
+        "gauge_cubic": {
+          "label": "1-th gauge group factor A2: tr cubic",
+          "trace": "-1"
+        },
+        "witten": {
+          "label": "2-th gauge group factor A1: #(doublets)",
+          "doublets": "21"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A2) Q_1",
+          "trace": "47/6",
+          "gravity": "262/3"
+        }
+      }
+    },
+    {
+      "job": "E-uniform_xlstm-2054",
+      "key": "24c9f2ec228f1e18f895eab7bf9fcadd12023d66f10d5ac3bfbc7777623b0618",
+      "actual_label": "other",
+      "archived": {
+        "factors": [
+          "A2",
+          "A2",
+          "A3"
+        ],
+        "u1": 9,
+        "massless": 842,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A2",
+          "A2",
+          "A3"
+        ],
+        "u1": 9,
+        "massless": 842,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A2",
+          "A2",
+          "A3"
+        ],
+        "u1": 9,
+        "massless": 842,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A2",
+          "A2",
+          "A3"
+        ],
+        "u1": 9,
+        "massless": 842,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-27/8 -65/8 3/8 15/8 -11/8 -59/8 15/8 13/8 25/8 5/8 51/8 -23/8 41/8 -37/8 41/8 -11/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-5/4 -17/4 -7/4 9/4 -5/4 -13/4 11/4 -1/4 -9/4 -11/4 11/4 -13/4 -1/4 -1/4 15/4 -3/4\n-3/4 -11/4 -17/4 35/4 5/4 -3/4 5/4 -7/4 9/4 -21/4 21/4 -31/4 -11/4 17/4 -19/4 7/4\n-4 4 5/2 7/2 -1/2 3/2 1/2 -3/2 -3/2 -5/2 -3 9/2 -9/2 9/2 -1 -1/2\n1 8 -9/2 7/2 9/2 -1/2 3/2 -3/2 7/2 -5/2 -4 -3/2 -1/2 -7/2 -1 3/2\n-2 0 -8 1 0 -4 2 1 3 -6 3 -3 3 3 -3 0\n9/2 -9/2 -1/2 -5/2 3/2 -15/2 3/2 3/2 3/2 -9/2 3/2 -9/2 9/2 -5/2 -7/2 3/2\nend model\n",
+      "cpp_trace_witnesses": {}
+    },
+    {
+      "job": "E-uniform_xlstm-2055",
+      "key": "05326a545c46e94c2826db6d6ba7e1dc9ef867f42a150ed2c92fb7aef38ca5a5",
+      "actual_label": "E",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 502,
+        "tachyons": 0,
+        "anomaly_free": false
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 502,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 776,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A2"
+        ],
+        "u1": 10,
+        "massless": 776,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n49/8 -1/8 -9/8 -41/8 9/8 -5/8 -15/8 13/8 27/8 -35/8 -17/8 -15/8 -27/8 -39/8 13/8 13/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n9/2 -1/2 0 3/2 3/2 0 -1 0 -3 -3/2 9/2 -1/2 11/2 -1 0 -1\n2 -1 11/2 -5 9 1/2 -3/2 -3/2 -9/2 0 4 -1 4 1/2 -3/2 -1/2\n-1 5/2 5/2 5/2 -1/2 4 -2 -1 3 3/2 -9/2 3/2 3 3/2 -3 0\n-4 1/2 9/2 -11/2 9/2 -4 1 0 2 5/2 -1/2 -3/2 -1 -11/2 2 1\n-3/2 9/2 -9/2 3/2 -3/2 -9/2 -3/2 3/2 -9/2 3/2 -9/2 -7/2 1/2 -3/2 -3/2 3/2\n1 -5 -2 -1 2 -2 0 1 3 -3 2 -7 5 -4 -1 1\nend model\n",
+      "cpp_trace_witnesses": {
+        "gauge_cubic": {
+          "label": "1-th gauge group factor A2: tr cubic",
+          "trace": "-1"
+        },
+        "witten": {
+          "label": "2-th gauge group factor A1: #(doublets)",
+          "doublets": "27"
+        },
+        "mixed_universal": {
+          "label": "tr l(rep. of A2) Q_1",
+          "trace": "101/12",
+          "gravity": "207/2"
+        }
+      }
+    },
+    {
+      "job": "E-uniform_xlstm-2055",
+      "key": "033a2b6bc910e0f634c64299f50c30d6989000172e8f892986090a5ccc179d6a",
+      "actual_label": "other",
+      "archived": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A3",
+          "A3"
+        ],
+        "u1": 6,
+        "massless": 336,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_original": {
+        "status": "rejected",
+        "log": "Cannot load model from file: Relations between Wilson lines not fulfilled.\nOracle failed: Model loading/validation failed"
+      },
+      "cpp_relations_omitted": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A3",
+          "A3"
+        ],
+        "u1": 6,
+        "massless": 336,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "cpp_equalized": {
+        "status": "calculated",
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A3",
+          "A3"
+        ],
+        "u1": 6,
+        "massless": 462,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "native_equalized": {
+        "factors": [
+          "A1",
+          "A1",
+          "A2",
+          "A3",
+          "A3"
+        ],
+        "u1": 6,
+        "massless": 462,
+        "tachyons": 0,
+        "anomaly_free": true
+      },
+      "model": "begin model\nLabel:Z4_1_1\nSpaceGroup:Geometry/Geometry_Z4_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n27/8 9/8 1/8 -23/8 9/8 -33/8 3/8 7/8 -17/8 -1/8 1/8 31/8 -27/8 -25/8 7/8 7/8\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n7/4 25/4 -1/4 -23/4 3/4 -9/4 3/4 3/4 11/4 5/4 11/4 -9/4 31/4 -17/4 13/4 -5/4\n5/4 -9/4 5/4 -5/4 21/4 -11/4 5/4 -3/4 -15/4 15/4 1/4 -3/4 17/4 9/4 -1/4 -7/4\n-2 -4 5 -3 6 3 -1 -2 0 -9 3 2 -5 5 -2 0\n-11/2 -5/2 -3/2 -9/2 5/2 -11/2 3/2 3/2 -5/2 7/2 -3/2 13/2 -3/2 11/2 -5/2 -3/2\n-3/2 -1/2 -11/2 3/2 -15/2 3/2 -3/2 3/2 7/2 -9/2 3/2 -3/2 3/2 -15/2 3/2 3/2\n-5 5 0 1 0 -1 -3 0 -5 -1 2 6 1 -5 4 -1\nend model\n",
+      "cpp_trace_witnesses": {}
+    }
+  ]
+}

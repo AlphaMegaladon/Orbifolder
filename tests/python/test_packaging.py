@@ -1,5 +1,6 @@
 """Installed-package ergonomics; these tests also run with repository I/O denied."""
 import copy
+from importlib.metadata import version
 from importlib.resources import files
 import json
 from pathlib import Path
@@ -26,6 +27,7 @@ def test_installed_presets_reproduce_every_reference(case, inputs, results):
 
 
 def test_wheel_resources_and_api_surface():
+    assert orbifolder.__version__ == version("orbifolder")
     assert orbifolder.Geometry.available_presets() == ["Z3", "Z6-II", "Z3xZ3"]
     assert orbifolder.Geometry.from_preset("Z6_II").to_data() == orbifolder.Geometry.from_preset("Z6-II").to_data()
     for name in orbifolder.Geometry.available_presets():

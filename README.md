@@ -11,10 +11,28 @@ classifiers, beta functions or full vacuum/mass-matrix workflows. See the
 [coverage and package review](https://github.com/AlphaMegaladon/Orbifolder/blob/main/docs/14_precommit_review.md) and
 [future work](https://github.com/AlphaMegaladon/Orbifolder/blob/main/ROADMAP.md).
 
+## Upgrading to 0.2.1
+
+Version **0.2.1** fixes cases where changing the geometric representatives
+changed the spectrum, a theory override hid tachyons, or non-SUSY torsion
+was silently ignored. Some previously accepted inputs now return
+`unknown` during validation and an `unsupported` error during computation.
+Revalidate saved candidates and keep cached results separate by engine version.
+See the [release notes](https://github.com/AlphaMegaladon/Orbifolder/blob/v0.2.1/CHANGELOG.md)
+for the error codes and compatibility details.
+
 ## Install
 
-Python **3.11+** is required. To install this checkout, first install a current
-stable Rust toolchain and a system C linker, then use a compatible Python:
+Install from [PyPI](https://pypi.org/project/orbifolder/) with Python **3.11+**.
+
+```bash
+python -m pip install --upgrade orbifolder
+# or
+uv add orbifolder
+```
+
+To build from this checkout, install a current stable Rust toolchain and a
+system C linker first.
 
 ```bash
 /usr/bin/python3 -m venv .venv  # Ubuntu 24.04: Python 3.12
@@ -24,22 +42,12 @@ python -m pip install .
 
 See the [Ubuntu development guide](https://github.com/AlphaMegaladon/Orbifolder/blob/main/docs/11_development_ubuntu.md) for system
 packages, Rust installation, Conda coexistence and optional C++ oracle builds.
-Virtual environments and build directories copied from another machine must
-be recreated. This checkout has release workflows, but their presence does not
-establish that the package has been published to PyPI.
+Recreate virtual environments and build directories copied from another machine.
 
-Once a release is available on PyPI:
-
-```bash
-pip install orbifolder
-# or
-uv add orbifolder
-```
-
-The release workflow is configured to build ABI3 wheels for Linux (x86_64/aarch64), Windows
-(x86_64/ARM64) and macOS (Intel/Apple Silicon). All six native builds passed
-[release CI](https://github.com/AlphaMegaladon/Orbifolder/actions/runs/43782095269)
-on 2026-11-16, including installation tests under CPython 3.11 and 3.14.
+ABI3 wheels are built for Linux (x86_64/aarch64), Windows
+(x86_64/ARM64) and macOS (Intel/Apple Silicon). The
+[release workflow](https://github.com/AlphaMegaladon/Orbifolder/actions/workflows/release.yml)
+tests the same ABI3 wheel under CPython 3.11 and 3.14 on each platform.
 Installing a wheel needs no Rust,
 C++ compiler or external geometry files. Building from an sdist requires a
 current stable Rust toolchain and a platform C linker. C++ and the legacy
@@ -94,13 +102,28 @@ if row["status"] == "ok":
 
 `geometry.build_model(...)` uses the same input to construct a `Model`.
 `geometry.validate_embedding(...)` and `geometry.embedding_profile()` run
-without a spectrum. Opt-in `stop_on_tachyon` and `stop_on_anomaly` can produce
+without a spectrum. `embedding_profile()["geometry_support"]` reports whether
+the prepared geometry and default theory meet the embedding prerequisites.
+Later stages such as constructing supermultiplets have their own limits.
+`validate_embedding` checks the actual requested theory, the torsion policy,
+the gauge lattice, modular invariance and Wilson phases. A `verified` result
+still requires a spectrum calculation to decide four-dimensional anomalies.
+
+The pure-rotation projector requires each Wilson relation vector to pair
+to an even integer with every shift and Wilson line. Unequal representatives
+can satisfy this condition. A phase outside this profile returns
+`unknown` with code `unsupported_wilson_phase`. Prefix masks only include
+completions supported by this projector. See the
+[derivation and migration notes](https://github.com/AlphaMegaladon/Orbifolder/blob/v0.2.1/docs/19_physikalische_vorpruefung.md).
+
+Opt-in `stop_on_tachyon` and `stop_on_anomaly` can produce
 `filtered` results with unavailable counts. Both options default to false.
-See the [0.2 release plan](docs/04_release_0_2_0_plan.md) for the mask and
+See the [0.2 release plan](https://github.com/AlphaMegaladon/Orbifolder/blob/v0.2.1/docs/04_release_0_2_0_plan.md) for the mask and
 provenance contracts.
 
 ```python
-models = orbifolder.load_legacy_file("my_models.txt", geometry="Z3")
+geometry = orbifolder.Geometry.from_preset("Z3")
+models = orbifolder.load_legacy_file("my_models.txt", geometry=geometry)
 summaries = geometry.evaluate_batch_summaries(models, threads=4)
 for item in summaries:
     if item["status"] == "ok":
@@ -225,10 +248,9 @@ Oracle archives are optional and excluded from Git and distributions.
 [Oracle reproduction](https://github.com/AlphaMegaladon/Orbifolder/blob/main/tests/ground_truth/README.md) explains their sources and
 local setup. Regular tests use included input data and frozen JSON only.
 The [release workflow](https://github.com/AlphaMegaladon/Orbifolder/blob/main/.github/workflows/release.yml) builds and tests wheels
-and sdist, then supports PyPI Trusted Publishing. Configure the repository's
-`pypi` environment and a matching PyPI trusted publisher before tagging `v0.1.0`;
-see the packaging report for the exact release procedure. A manual workflow run
-builds/tests only unless its publish option is explicitly enabled.
+and the source distribution. A version tag starts the release process.
+PyPI Trusted Publishing runs after the tests and the `pypi` environment
+review. See the [publishing guide](https://github.com/AlphaMegaladon/Orbifolder/blob/main/docs/15_pypi_publishing.md).
 
 Licensed under **GPL-3.0-or-later**, without warranty. See [LICENSE](https://github.com/AlphaMegaladon/Orbifolder/blob/main/LICENSE)
 and [THIRD_PARTY_NOTICES.md](https://github.com/AlphaMegaladon/Orbifolder/blob/main/THIRD_PARTY_NOTICES.md).

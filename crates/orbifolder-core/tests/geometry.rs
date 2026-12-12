@@ -325,7 +325,7 @@ fn native_spin32_embeddings() {
 }
 
 #[test]
-fn wilson_equivalence_is_gauge_lattice_equivalence() {
+fn unequal_wilson_lines_must_also_preserve_the_vacuum_phase() {
     let data = common::json("fixtures/susy_z3.json");
     let geometry = Geometry::build(geometry_input::from_fixture(&data)).unwrap();
     let mut input =
@@ -339,6 +339,36 @@ fn wilson_equivalence_is_gauge_lattice_equivalence() {
             .lattice
             .same_coset(&input.wilson_lines[0], &input.wilson_lines[1])
     );
+    assert!(embed(geometry.clone(), input.clone(), TheorySpec::Susy).is_ok());
+
+    // Both differences are lattice roots. The second pairs to 2/3 with
+    // the shift, which passes the ordinary order-three modular check.
+    input.wilson_lines[1] = orbifolder_core::math_core::Vector::from_integers([
+        1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    ]);
+    assert!(
+        input
+            .lattice
+            .same_coset(&input.wilson_lines[0], &input.wilson_lines[1])
+    );
+    let failure =
+        orbifolder_core::geometry::validate_embedding_detailed(&geometry, &input).unwrap_err();
+    let ModelError::UnsupportedWilsonPhase {
+        relation,
+        slot,
+        value,
+    } = failure.error
+    else {
+        panic!("unexpected failure: {:?}", failure.error);
+    };
+    assert_eq!(slot, 0);
+    let coefficient = &geometry.wilson_relations().relations()[relation].coordinates()[1];
+    assert_eq!(value, coefficient * Rational::new(2, 3).unwrap());
+    assert_eq!(
+        *failure.scaled_vector.unwrap(),
+        input.wilson_lines[1].scale(coefficient)
+    );
+    input.wilson_lines[1] = input.wilson_lines[1].scale(&Rational::from(3));
     assert!(embed(geometry, input, TheorySpec::Susy).is_ok());
 }
 

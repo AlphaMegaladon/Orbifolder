@@ -1,6 +1,7 @@
 use orbifolder_core::geometry::{
     DiscreteTorsion, ElementSpec, EmbeddingSpec, GeneratorSpec, Geometry, GeometrySpec, Limits,
     ModelError, SpaceGroup, TheorySpec, TorsionPolicy, embed, invariant_supercharges,
+    validate_embedding, validate_embedding_for_theory,
 };
 use orbifolder_core::math_core::{
     GaugeLattice, GaugeVector, Matrix, Phase, Rational, RightWeight, TorusVector, Vector,
@@ -308,19 +309,57 @@ fn supersymmetry_is_derived_from_spin_lift() {
 }
 
 #[test]
-fn quantized_torsion_contract_and_non_susy_policy() {
+fn theory_must_agree_with_the_spin_lift_and_factor_order() {
     let geometry = Geometry::build(spec()).unwrap();
+    assert!(geometry.supercharges().is_empty());
+    assert!(matches!(
+        embed(geometry, embedding(), TheorySpec::Susy),
+        Err(ModelError::UnsupportedTheoryGeometry(TheorySpec::Susy))
+    ));
+
+    let mut reordered = spec();
+    reordered.generators.swap(0, 1);
+    let mut input = embedding();
+    input.shifts.swap(0, 1);
+    let geometry = Geometry::build(reordered).unwrap();
+    assert!(geometry.supercharges().is_empty());
+    assert!(validate_embedding(&geometry, &input).is_ok());
+    assert_eq!(
+        validate_embedding_for_theory(&geometry, &input, TheorySpec::NonSusy)
+            .unwrap_err()
+            .error,
+        ModelError::UnsupportedTheoryGeometry(TheorySpec::NonSusy)
+    );
+    assert!(matches!(
+        embed(geometry, input, TheorySpec::NonSusy),
+        Err(ModelError::UnsupportedTheoryGeometry(TheorySpec::NonSusy))
+    ));
+
+    let mut equivalent = spec();
+    equivalent.generators[0].twist = RightWeight::from_integers([0, 25, 1, 1]);
+    let geometry = Geometry::build(equivalent).unwrap();
+    assert!(embed(geometry, embedding(), TheorySpec::NonSusy).is_ok());
+}
+
+#[test]
+fn quantized_torsion_contract_and_non_susy_policy() {
+    let mut susy = spec();
+    susy.generators[0].order = 1;
+    susy.generators[0].twist = RightWeight::zero();
+    let geometry = Geometry::build(susy).unwrap();
     let coefficients = |n, d| {
         let mut entries = vec![Rational::ZERO; 81];
-        for (i, j) in [(1, 2), (0, 3), (3, 4)] {
+        for (i, j) in [(1, 2), (3, 4)] {
             entries[9 * i + j] = r(n, d);
             entries[9 * j + i] = r(-n, d);
         }
         Matrix::new(9, 9, entries).unwrap()
     };
     let mut input = embedding();
+    input.shifts[0] = GaugeVector::zero();
     input.torsion = DiscreteTorsion::new(true, coefficients(1, 2)).unwrap();
     let group = embed(geometry.clone(), input.clone(), TheorySpec::Susy).unwrap();
+    assert_eq!(group.torsion_policy(), TorsionPolicy::SusyPhaseContract);
     let space = geometry.space_group();
     let a = space
         .element(ElementSpec {
@@ -343,16 +382,23 @@ fn quantized_torsion_contract_and_non_susy_policy() {
     let ab = space.multiply(&a, &b).unwrap();
     assert_eq!(group.projection_torsion_phase(&a, &ab).unwrap(), phase);
     assert_eq!(group.projection_torsion_phase(&ab, &b).unwrap(), phase);
-    let non_susy = embed(geometry.clone(), input, TheorySpec::NonSusy).unwrap();
-    assert_eq!(non_susy.torsion_policy(), TorsionPolicy::StoredNotApplied);
-    assert_eq!(
-        non_susy.projection_torsion_phase(&a, &b),
+    let geometry = Geometry::build(spec()).unwrap();
+    input.shifts = embedding().shifts;
+    assert!(validate_embedding(&geometry, &input).is_ok());
+    assert!(matches!(
+        embed(geometry.clone(), input.clone(), TheorySpec::NonSusy),
         Err(ModelError::UnsupportedTorsionProjection)
+    ));
+    input.torsion = DiscreteTorsion::new(true, coefficients(1, 1)).unwrap();
+    let group = embed(geometry.clone(), input.clone(), TheorySpec::NonSusy).unwrap();
+    assert_eq!(group.torsion_policy(), TorsionPolicy::Disabled);
+    assert_eq!(
+        group.projection_torsion_phase(&a, &b).unwrap(),
+        Phase::default()
     );
-    let mut input = embedding();
     input.torsion = DiscreteTorsion::new(true, coefficients(1, 5)).unwrap();
     assert!(matches!(
-        embed(geometry, input, TheorySpec::Susy),
+        embed(geometry, input, TheorySpec::NonSusy),
         Err(ModelError::InvalidTorsion)
     ));
     assert!(DiscreteTorsion::new(true, Matrix::new(9, 9, vec![r(1, 3); 81]).unwrap()).is_err());

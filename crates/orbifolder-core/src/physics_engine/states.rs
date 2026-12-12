@@ -3,9 +3,7 @@ use super::{
     enumerate_shell, shell::enumerate_ball,
 };
 use crate::{
-    geometry::{
-        ElementSpec, LocalElement, OrbifoldGroup, SpaceGroupElement, TheorySpec, TorsionPolicy,
-    },
+    geometry::{ElementSpec, LocalElement, OrbifoldGroup, SpaceGroupElement, TheorySpec},
     math_core::{GaugeVector, Rational, RightWeight, TorusVector},
 };
 use std::collections::BTreeMap;
@@ -244,26 +242,24 @@ fn build_left_movers(
     model: &OrbifoldGroup,
 ) -> Result<Vec<HalfState>, PhysicsError> {
     let half = Rational::new(1, 2)?;
+    // Vacuum and torsion terms depend on the pair (g, h), not on the
+    // momentum or oscillator excitation of an individual state.
+    let projections = centralizer
+        .iter()
+        .chain(gamma)
+        .map(|h| {
+            let torsion = model.projection_torsion_phase(g.element(), h.element())?;
+            let vacuum = &half * (g.shift().dot(h.shift()) - g.twist().dot(h.twist()));
+            Ok((h, torsion.value() - vacuum))
+        })
+        .collect::<Result<Vec<_>, PhysicsError>>()?;
     group_phases(shells, |p, e| {
-        let phases = centralizer
+        let phases = projections
             .iter()
-            .chain(gamma)
-            .map(|h| {
-                let torsion = if model.torsion_policy() == TorsionPolicy::StoredNotApplied {
-                    Rational::ZERO
-                } else {
-                    model
-                        .projection_torsion_phase(g.element(), h.element())?
-                        .value()
-                        .clone()
-                };
-                Ok((p.dot(h.shift())
-                    - &half * (g.shift().dot(h.shift()) - g.twist().dot(h.twist()))
-                    + e.transformation(modes.left(), h.twist())
-                    + torsion)
-                    .modulo_one())
+            .map(|(h, offset)| {
+                (p.dot(h.shift()) + offset + e.transformation(modes.left(), h.twist())).modulo_one()
             })
-            .collect::<Result<Vec<_>, PhysicsError>>()?;
+            .collect::<Vec<_>>();
         for i in 0..centralizer.len() {
             for j in i + 1..centralizer.len() {
                 if centralizer[i].element().factors() == centralizer[j].element().factors()

@@ -3,7 +3,7 @@ requires = ["maturin>=1.10,<2"]
 build-backend = "maturin"
 [project]
 name = "orbifolder"
-version = "0.2.0"
+version = "0.2.1"
 requires-python = ">=3.11"
 description = "Exact heterotic orbifold calculations backed by Rust"
 authors = [{ name = "Martin Wimmer" }]
@@ -27,6 +27,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 [project.urls]
+Changelog = "https://github.com/AlphaMegaladon/Orbifolder/blob/main/CHANGELOG.md"
 Homepage = "https://github.com/AlphaMegaladon/orbifolder"
 Repository = "https://github.com/AlphaMegaladon/orbifolder"
 Issues = "https://github.com/AlphaMegaladon/orbifolder/issues"
@@ -46,6 +47,7 @@ include = [
     { path = "LICENSE", format = ["wheel", "sdist"] },
     { path = "THIRD_PARTY_NOTICES.md", format = ["wheel", "sdist"] },
     { path = "CITATION.cff", format = ["wheel", "sdist"] },
+    { path = "CHANGELOG.md", format = "sdist" },
     { path = "ROADMAP.md", format = "sdist" },
     { path = "tests/**/*", format = "sdist" },
     { path = "docs/**/*", format = "sdist" },

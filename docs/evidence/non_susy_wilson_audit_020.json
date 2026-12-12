@@ -1,0 +1,5772 @@
+{
+  "source_run": "shared_pure_rotations_020/audit",
+  "engine": "0.2.0",
+  "seed": 6200,
+  "rl_code_sha256": "55dc9de6f148565a39e67393d474c4c203f76b6df2c344bdfe6a89178a43a04b",
+  "catalog_sha256": "5001e8c0b1e5a0f60ca94ba747239d6925fa4982f7dd677d5dadee391a300e63",
+  "coverage_csv_sha256": "81ec1703ab426f605a33d5463c0bb34a33ec5ec034ce2992a6f052b5e5bda8e6",
+  "cases": {
+    "Z3_1_1": {
+      "geometry": {
+        "gram": [
+          [
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            }
+          ]
+        ],
+        "generators": [
+          {
+            "order": 2,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "rotation": [
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": -2,
+                "den": 3
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 1,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "models": [
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z3_1_1_1\nSpaceGroup:Geometry/Geometry_Z3_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n11/6 -19/2 5/6 -1/6 19/6 -7/2 17/6 -1/6 -41/6 -19/6 31/6 37/6 7/2 9/2 -19/6 -17/6\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-13/6 -71/6 11/2 -7/6 -17/6 -41/6 17/6 7/6 -25/6 -11/6 13/6 -17/6 -1/2 11/6 -1/2 1/2\n28/3 -22/3 -5 -2/3 -7/3 17/3 -14/3 5/3 25/3 -28/3 8/3 -22/3 1 -14/3 0 2\n-2/3 13/3 13/3 -13 6 -26/3 5/3 2 -2 -13 17/3 3 -17/3 4/3 3 -1/3\n-37/6 71/6 -37/6 1/2 7/2 5/6 -11/6 -1/2 17/2 11/2 -5/6 -1/2 17/6 -31/6 9/2 -5/6\n-3 8 9 6 2 1 0 -3 -6 5 12 -8 5 7 2 -3\n1/2 1/2 1/2 1/2 17/2 -5/2 1/2 -1/2 3/2 -17/2 -15/2 -1/2 -9/2 -1/2 -5/2 5/2\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 350,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A1"
+          ],
+          "rl_consistency_status": "unknown"
+        },
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z3_1_1_2\nSpaceGroup:Geometry/Geometry_Z3_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n2/3 44/3 -8 10 2/3 2/3 -13/3 -1 -1 50/3 -11 8 4 -14/3 -1/3 -1/3\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n29/3 -3 -3 10/3 3 -4 -1 1 0 9 -7/3 -10/3 -5 -8/3 0 5/3\n-31/3 -2 6 10/3 -4 10 -3 -2 -4 17 5/3 8/3 1 -17/3 7 -7/3\n8 3 -5 1 7 -6 0 0 -1 -3 5 5 1 -3 6 -2\n-1 12 0 5 3 -7 6 -2 -6 -8 -2 1 4 -5 -4 2\n-3/2 -13/2 -9/2 -1/2 11/2 -5/2 -17/2 5/2 -19/2 11/2 1/2 13/2 7/2 1/2 3/2 -5/2\n6 -1 8 -1 3 6 4 -3 -7 0 1 3 3 7 4 -3\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed"
+          ],
+          "massless_count": 270,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A1",
+            "A1",
+            "A1",
+            "A1",
+            "A1",
+            "A3"
+          ],
+          "rl_consistency_status": "unknown"
+        }
+      ]
+    },
+    "Z3xZ3_1_1": {
+      "geometry": {
+        "gram": [
+          [
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            }
+          ]
+        ],
+        "generators": [
+          {
+            "order": 2,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": -1,
+                "den": 3
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "rotation": [
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": -1,
+                "den": 3
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "models": [
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z3xZ3_1_1_1\nSpaceGroup:Geometry/Geometry_Z3xZ3_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-3/2 -73/6 7/2 -7/6 -47/6 -25/6 7/2 11/6 31/6 13/6 9/2 -17/6 -11/2 37/6 -23/6 1/6\n-2 -5/3 -2/3 19/3 4 -4/3 7/3 -7/3 19/3 2 2/3 -19/3 10/3 -11 1 8/3\n-22/3 0 14/3 0 14/3 -7 8 -7/3 -4/3 43/3 7/3 -6 5 -8 17/3 -2/3\n-29/6 1/2 19/6 3/2 -17/6 -3/2 9/2 -11/6 43/6 41/6 -19/6 1/2 -19/2 1/2 13/6 5/6\n4 -9 1 -3 5 -11 3 2 7 -7 8 -5 0 3 -2 0\n-3 9 5 1 0 -1 -2 -1 -1 0 10 1 3 2 -3 -2\n-11/2 -15/2 17/2 -9/2 11/2 -3/2 11/2 -5/2 3/2 -5/2 1/2 -3/2 5/2 7/2 -11/2 -1/2\n-9/2 -7/2 9/2 1/2 9/2 3/2 3/2 -5/2 3/2 15/2 -9/2 15/2 -11/2 11/2 -3/2 -1/2\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 354,
+          "gauge_factors": [
+            "A1"
+          ],
+          "rl_consistency_status": "unknown"
+        },
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z3xZ3_1_1_2\nSpaceGroup:Geometry/Geometry_Z3xZ3_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-23/6 7/6 -37/6 -25/6 47/6 -31/6 -13/2 17/6 55/6 -9/2 23/6 -11/6 -67/6 55/6 -49/6 13/6\n-7 20/3 23/3 2 -14/3 4 11/3 -7/3 -16/3 -3 -5 2 4/3 7/3 4 -1\n19/2 -31/6 -1/6 29/6 -29/6 1/2 -47/6 5/2 11/6 -91/6 13/2 -29/6 -7/6 -41/6 -23/6 17/6\n11 1/3 -11/3 19/3 -7/3 -10 14/3 1 -32/3 -17/3 2 5/3 28/3 -22/3 8/3 -2/3\n-11/2 9/2 -17/2 9/2 -15/2 15/2 -13/2 3/2 -15/2 -1/2 3/2 -1/2 1/2 9/2 -3/2 -1/2\n13/2 -1/2 1/2 -17/2 7/2 -19/2 -1/2 5/2 -11/2 11/2 -15/2 1/2 -11/2 11/2 -9/2 3/2\n1 -1 -3 -2 8 1 -1 -1 -9 -6 2 0 4 -3 -5 1\n-3/2 13/2 9/2 15/2 -3/2 -7/2 13/2 -5/2 -23/2 5/2 -3/2 -7/2 9/2 5/2 -5/2 -1/2\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 200,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A1"
+          ],
+          "rl_consistency_status": "unknown"
+        }
+      ]
+    },
+    "Z3xZ3_2_1": {
+      "geometry": {
+        "gram": [
+          [
+            {
+              "num": 8,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": -4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 8,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 8,
+              "den": 1
+            },
+            {
+              "num": -4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": -4,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": -4,
+              "den": 1
+            },
+            {
+              "num": 8,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 12,
+              "den": 1
+            },
+            {
+              "num": -6,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -6,
+              "den": 1
+            },
+            {
+              "num": 12,
+              "den": 1
+            }
+          ]
+        ],
+        "generators": [
+          {
+            "order": 2,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "rotation": [
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": -1,
+                "den": 3
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "rotation": [
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": -1,
+                "den": 3
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "models": [
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z3xZ3_2_1_1\nSpaceGroup:Geometry/Geometry_Z3xZ3_2_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-1 -34/3 10 -11/3 11/3 -4 1 -2/3 -14/3 1 0 11/3 -20/3 5 -1/3 0\n23/6 9/2 -53/6 11/6 3/2 5/2 -37/6 3/2 65/6 -43/6 1/6 -23/6 7/2 -11/6 -23/6 13/6\n4/3 5 -4/3 -3 5 -7 -8/3 2 -8/3 14/3 -4 -1 13/3 -28/3 17/3 -1/3\n13/3 5 -7/3 -1 6 -4 19/3 -1 19/3 20/3 -5 1 -11/3 -22/3 -4/3 8/3\n-11/3 11 -16/3 8 -4 1 10/3 -1 10/3 26/3 -4 0 -11/3 -4/3 -19/3 8/3\n-20/3 5 11/3 -6 11 -5 7/3 -1 1/3 5/3 11 -8 10/3 8/3 5/3 -4/3\n0 -6 -1 5 -5 -8 1 2 7 1 4 -1 1 -2 1 -1\n19/2 -5/2 17/2 3/2 -1/2 -13/2 5/2 -1/2 -11/2 -7/2 7/2 -7/2 13/2 5/2 -13/2 1/2\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "gauge_cubic",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 200,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A2",
+            "A2"
+          ],
+          "rl_consistency_status": "unknown"
+        },
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z3xZ3_2_1_2\nSpaceGroup:Geometry/Geometry_Z3xZ3_2_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-15/2 -1/6 13/6 -3/2 -61/6 7/6 1/2 3/2 19/2 -29/6 17/6 -17/2 -15/2 7/2 -23/6 17/6\n-5/3 -9 8 -1 2 1 19/3 -7/3 -8/3 -4 2/3 -3 -13/3 -13/3 -5 8/3\n-11/2 -1/2 5/2 -7/2 17/2 -9/2 9/2 -3/2 1/2 11/2 7/2 -5/2 11/2 15/2 -3/2 -5/2\n-5/2 1/2 -17/2 1/2 -3/2 7/2 -5/2 1/2 -7/2 17/2 15/2 -5/2 -5/2 11/2 7/2 -5/2\n1/2 -5/2 -15/2 15/2 -7/2 -11/2 11/2 -1/2 13/2 9/2 -3/2 5/2 5/2 -5/2 13/2 -5/2\n-6 14 -5 0 10 -3 7 -3 -5 -4 -1 -2 0 9 -2 -1\n-11/2 -3/2 -5/2 -5/2 5/2 -11/2 -5/2 3/2 -1/2 -3/2 7/2 -3/2 11/2 -5/2 1/2 -3/2\n5/2 23/2 -13/2 13/2 -5/2 -5/2 3/2 -1/2 -9/2 -1/2 1/2 11/2 -7/2 13/2 5/2 -5/2\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "gauge_cubic",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed"
+          ],
+          "massless_count": 278,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A2",
+            "A2",
+            "A3"
+          ],
+          "rl_consistency_status": "unknown"
+        }
+      ]
+    },
+    "Z3xZ3_4_1": {
+      "geometry": {
+        "gram": [
+          [
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            }
+          ]
+        ],
+        "generators": [
+          {
+            "order": 2,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "rotation": [
+              [
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": -2,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": -1,
+                "den": 3
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": -1,
+                "den": 3
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "models": [
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z3xZ3_4_1_1\nSpaceGroup:Geometry/Geometry_Z3xZ3_4_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-10/3 -1/3 29/3 -1/3 -5 0 5/3 -1/3 25/3 1/3 -1/3 -5/3 5/3 -8 1 2\n14/3 -44/3 17/3 -25/3 0 -13/3 -4/3 7/3 -5/3 20/3 -1/3 7/3 -6 -4/3 5/3 2/3\n-1 1 -8 4 3 8 -3 -2 5 7 -7 -4 4 1 0 0\n19/2 -7/2 37/6 -23/2 13/2 -65/6 23/6 11/6 -11/6 5/2 -15/2 11/2 -67/6 -5/6 23/6 5/6\n-1 6 -28/3 4 1 -22/3 -5/3 7/3 -7/3 -4 5 4 -20/3 11/3 1/3 -2/3\n5/2 -7/2 -11/2 -3/2 17/2 1/2 -5/2 -1/2 -11/2 1/2 5/2 -1/2 5/2 -5/2 -5/2 -1/2\n7/2 1/2 43/6 -7/2 -3/2 -29/6 29/6 -1/6 31/6 -3/2 1/2 7/2 -61/6 7/6 -25/6 17/6\n3/2 11/2 67/6 -3/2 -9/2 49/6 11/6 -13/6 -35/6 5/2 -1/2 -13/2 11/6 1/6 -19/6 5/6\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 227,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A1"
+          ],
+          "rl_consistency_status": "unknown"
+        },
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z3xZ3_4_1_2\nSpaceGroup:Geometry/Geometry_Z3xZ3_4_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-5 -8 -3 23/3 1/3 -22/3 4/3 2/3 1/3 5/3 2 13/3 4/3 19/3 -3 -7/3\n-10 8/3 -20/3 -2/3 -10/3 9 -4 1/3 -17/3 4/3 -1/3 14/3 -4 25/3 -2 -7/3\n-5/2 9/2 -3/2 7/2 3/2 -5/2 -7/2 1/2 -3/2 -1/2 -1/2 1/2 -15/2 -5/2 7/2 1/2\n1/3 -13 5/3 -22/3 11/3 -8 11/3 5/3 5 -9 -7/3 28/3 -4 -9 4 4/3\n29/6 -9/2 43/6 -53/6 7/6 -5/2 31/6 1/6 13/2 -15/2 13/6 -19/6 -15/2 3/2 -11/2 17/6\n-1/2 5/2 7/2 -9/2 -7/2 13/2 -9/2 1/2 -13/2 -15/2 5/2 -3/2 11/2 -13/2 9/2 -1/2\n4/3 3 -1/3 -1/3 -4/3 -5 5/3 5/3 1 -9 8/3 7/3 2 -4 -2 1/3\n5/6 7/2 -41/6 49/6 -41/6 11/2 -23/6 1/6 -3/2 -13/2 25/6 -49/6 3/2 3/2 -5/2 5/6\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed"
+          ],
+          "massless_count": 282,
+          "gauge_factors": [
+            "A1",
+            "A1"
+          ],
+          "rl_consistency_status": "unknown"
+        }
+      ]
+    },
+    "Z6-II_1_1": {
+      "geometry": {
+        "gram": [
+          [
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -2,
+              "den": 1
+            },
+            {
+              "num": 4,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 3,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 3,
+              "den": 1
+            }
+          ]
+        ],
+        "generators": [
+          {
+            "order": 2,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 6
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": -1,
+                "den": 2
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 1,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "models": [
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z6-II_1_1_1\nSpaceGroup:Geometry/Geometry_Z6-II_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-15/4 -11/12 95/12 -11/12 115/12 -77/12 23/4 -9/4 37/12 35/12 -9/4 -13/12 -71/12 -11/12 -7/4 23/12\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-4 5 4 2 -6 4 3 -2 -4 -4 3 -4 2 2 -3 0\n-3/2 19/2 1/2 -5/2 -13/2 17/2 -9/2 1/2 7/2 -5/2 3/2 1/2 -1/2 -21/2 5/2 3/2\n-1/2 -25/2 -1/6 -9/2 7/6 25/6 -29/6 7/6 -29/6 3/2 -13/6 21/2 -5/2 21/2 -13/6 -17/6\n-1 9 -2/3 4 -19/3 11/3 -16/3 2/3 26/3 -5 10/3 -6 1 -9 7/3 8/3\n-5/2 1/2 1/2 -7/2 -3/2 19/2 -9/2 -1/2 9/2 3/2 -1/2 -9/2 1/2 -5/2 11/2 -1/2\n9 -2 -3 6 -11 1 -2 2 -7 -10 8 5 4 1 2 -3\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 486,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A1",
+            "A3"
+          ],
+          "rl_consistency_status": "unknown"
+        },
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z6-II_1_1_2\nSpaceGroup:Geometry/Geometry_Z6-II_1_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n73/12 13/4 -27/4 25/12 -79/12 -13/12 -47/12 9/4 -85/12 89/12 23/12 -13/12 61/12 -1/4 -3/4 -19/12\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n13/2 -13/2 -1/2 3/2 -1/2 7/2 -15/2 3/2 -1/2 1/2 -1/2 -15/2 15/2 -3/2 -3/2 -1/2\n-5 -12 5 -3 5 -8 1 1 -7 -5 9 -3 4 -1 -5 0\n29/6 19/6 -23/6 -1/6 23/6 -37/6 -25/6 5/2 -23/6 89/6 -41/6 49/6 -3/2 13/2 -19/6 -3/2\n13/3 5/3 -4/3 4/3 16/3 7/3 -5/3 -2 -40/3 1/3 8/3 14/3 4 -7 22/3 -2\n9/2 7/2 -1/2 -7/2 5/2 5/2 -5/2 -1/2 -7/2 17/2 9/2 -9/2 -1/2 17/2 -7/2 -3/2\n-6 -2 8 0 -1 -8 0 1 3 13 -8 6 -9 3 -3 1\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "gauge_cubic",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed"
+          ],
+          "massless_count": 522,
+          "gauge_factors": [
+            "A1",
+            "A2",
+            "A2"
+          ],
+          "rl_consistency_status": "unknown"
+        }
+      ]
+    },
+    "Z6-II_2_1": {
+      "geometry": {
+        "gram": [
+          [
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 2,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 3,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 3,
+              "den": 1
+            }
+          ]
+        ],
+        "generators": [
+          {
+            "order": 2,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "rotation": [
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 6
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": -1,
+                "den": 2
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 1,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "models": [
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z6-II_2_1_1\nSpaceGroup:Geometry/Geometry_Z6-II_2_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n2/3 -35/3 19/3 -17/3 25/2 -49/6 29/6 -7/6 29/3 10/3 -9/2 2/3 -35/3 4/3 -7/3 17/6\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n2/3 25/3 -2 -2/3 16/3 -5/3 8/3 -2/3 26/3 2/3 -28/3 26/3 -20/3 -5 4 1\n-7/3 -23/3 0 10/3 -35/3 13/3 -13/3 7/3 5/3 -19/3 5/3 2/3 28/3 -5 1 -1\n-5/6 17/6 -5/2 -13/6 5/6 -55/6 -11/6 17/6 -35/6 43/6 -29/6 49/6 17/6 -3/2 9/2 -5/2\n-7/3 -5/3 -2 10/3 -11/3 -11/3 -13/3 7/3 23/3 -22/3 5/3 -10/3 -14/3 3 0 1\n-9 0 1 -5 -4 5 0 0 4 -2 1 1 -1 -1 -2 0\n-3/2 -9/2 -13/2 7/2 -21/2 1/2 -3/2 5/2 -3/2 -19/2 19/2 -21/2 5/2 19/2 -11/2 -1/2\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "gauge_cubic",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 312,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A2",
+            "A2"
+          ],
+          "rl_consistency_status": "unknown"
+        },
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z6-II_2_1_2\nSpaceGroup:Geometry/Geometry_Z6-II_2_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n25/6 -7 9/2 -4 4 -29/6 -1 5/6 7/3 9/2 7 -10 5/3 1/6 14/3 -1/3\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n2 -3 8 -1 0 -6 -1 1 -1 -5 -3 1 7 -2 0 -1\n7 -1 -3 8 -2 2 5 -2 -2 11 -7 2 9 3 -5 -1\n-5/2 -1/2 1/2 -1/2 15/2 3/2 1/2 -5/2 1/2 3/2 -3/2 -11/2 21/2 -11/2 7/2 -3/2\n1/2 -1/2 -1/2 -17/2 1/2 -15/2 3/2 5/2 -13/2 -3/2 -3/2 -3/2 -3/2 -13/2 -3/2 5/2\n21/2 7/2 -9/2 3/2 -17/2 5/2 -9/2 3/2 3/2 -1/2 21/2 -7/2 11/2 11/2 -1/2 -5/2\n9 3 -2 -1 -9 8 -5 1 -6 8 4 -7 4 2 8 -3\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "gauge_cubic",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed"
+          ],
+          "massless_count": 292,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A2",
+            "A3",
+            "D4"
+          ],
+          "rl_consistency_status": "unknown"
+        }
+      ]
+    },
+    "Z6-II_3_1": {
+      "geometry": {
+        "gram": [
+          [
+            {
+              "num": 5,
+              "den": 1
+            },
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": 5,
+              "den": 1
+            },
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": -1,
+              "den": 1
+            },
+            {
+              "num": 5,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 12,
+              "den": 1
+            },
+            {
+              "num": -6,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": -6,
+              "den": 1
+            },
+            {
+              "num": 12,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            }
+          ],
+          [
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 0,
+              "den": 1
+            },
+            {
+              "num": 9,
+              "den": 1
+            }
+          ]
+        ],
+        "generators": [
+          {
+            "order": 2,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 6,
+            "rotation": [
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": -1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 1,
+                "den": 6
+              },
+              {
+                "num": 1,
+                "den": 3
+              },
+              {
+                "num": -1,
+                "den": 2
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          },
+          {
+            "order": 1,
+            "rotation": [
+              [
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                }
+              ],
+              [
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 0,
+                  "den": 1
+                },
+                {
+                  "num": 1,
+                  "den": 1
+                }
+              ]
+            ],
+            "twist": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ],
+            "translation": [
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              },
+              {
+                "num": 0,
+                "den": 1
+              }
+            ]
+          }
+        ]
+      },
+      "models": [
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z6-II_3_1_1\nSpaceGroup:Geometry/Geometry_Z6-II_3_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n11/12 -97/12 65/12 -49/12 -43/12 -23/12 -59/12 31/12 -35/12 -71/12 11/12 -11/12 7/4 -5/12 79/12 -7/4\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-3/4 -3/4 35/4 -15/4 -3/4 3/4 -7/4 1/4 -43/4 -27/4 45/4 -45/4 23/4 -25/4 19/4 1/4\n-1/4 -33/4 29/4 23/4 -25/4 29/4 11/4 -9/4 35/4 -29/4 -1/4 29/4 -7/4 -15/4 -11/4 3/4\n13/4 37/4 -29/4 21/4 -31/4 -29/4 9/4 9/4 -35/4 -27/4 29/4 -9/4 23/4 23/4 -9/4 -7/4\n-4 -11 6 2 -6 2 1 0 -10 -5 8 0 -3 10 -2 -2\n-3/2 -5/2 3/2 19/2 -5/2 -1/2 -3/2 -1/2 17/2 -5/2 -23/2 13/2 -17/2 1/2 -11/2 5/2\n-10 0 9 -3 -1 10 -1 -2 10 -1 2 -4 0 9 -6 0\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "gauge_cubic",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 516,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A1",
+            "A1",
+            "A1",
+            "A3"
+          ],
+          "rl_consistency_status": "unknown"
+        },
+        {
+          "legacy_model": "begin model\nLabel:Audit_Z6-II_3_1_2\nSpaceGroup:Geometry/Geometry_Z6-II_3_1.txt\nLattice:E8xE8\nShifts and Wilsonlines:\n0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0\n-17/12 101/12 -45/4 43/12 -33/4 23/4 -61/12 23/12 119/12 -17/12 -1/4 -55/12 -47/12 83/12 -15/4 13/12\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n17/4 13/4 -17/4 -33/4 17/4 -39/4 11/4 11/4 -39/4 9/4 1/4 -23/4 25/4 -3/4 5/4 -3/4\n27/4 -9/4 21/4 -23/4 -1/4 7/4 -11/4 1/4 -9/4 -1/4 -5/4 19/4 -13/4 -1/4 23/4 -9/4\n-43/4 -7/4 19/4 -17/4 -31/4 1/4 15/4 3/4 21/4 25/4 -3/4 -7/4 9/4 -11/4 -7/4 1/4\n8 -1 1 -4 -3 -4 3 2 1 3 -4 -2 6 2 -3 -1\n-17/2 9/2 -3/2 -1/2 11/2 -5/2 13/2 -3/2 -15/2 7/2 -21/2 1/2 5/2 -7/2 -5/2 3/2\n-19/2 -1/2 3/2 1/2 -13/2 13/2 -13/2 1/2 3/2 -11/2 -9/2 7/2 -9/2 15/2 -7/2 -1/2\nend model\n",
+          "embedding_status": "verified",
+          "anomaly_status": "computed",
+          "is_anomaly_free": false,
+          "failed_check_kinds": [
+            "abelian_universal",
+            "independent_abelian_directions",
+            "mixed_universal",
+            "traceless_mixed",
+            "witten"
+          ],
+          "massless_count": 916,
+          "gauge_factors": [
+            "A1",
+            "A1",
+            "A1",
+            "A1",
+            "A1"
+          ],
+          "rl_consistency_status": "unknown"
+        }
+      ]
+    }
+  }
+}

@@ -57,6 +57,10 @@ class _Error(_TypedDict):
     stage: _NotRequired[str]
     scan_category: _NotRequired[str]
     provenance: _NotRequired[dict[str, _JSON]]
+    relation: _NotRequired[int]
+    slot: _NotRequired[int]
+    slots: _NotRequired[list[int]]
+    value: _NotRequired[_Rational]
 
 class _Fi(_TypedDict):
     status: _Literal["computed", "not_applicable", "unsupported", "not_requested"]
@@ -245,6 +249,15 @@ class _Superpotential(_TypedDict):
 class InputError(ValueError): ...
 class ModelError(ValueError):
     category: str
+    code: str
+    stage: str
+    # Additional fields are attached only for the corresponding error paths.
+    scan_category: str
+    provenance: dict[str, _JSON]
+    relation: int
+    slot: int
+    slots: list[int]
+    value: _Rational
 class ExecutionError(RuntimeError): ...
 
 @_final

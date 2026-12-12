@@ -349,15 +349,26 @@ fn snapshot(r: &ModelResult) -> Value {
     json!({"schema_version":1,"model":{"label":model.label(),"theory":format!("{:?}",model.theory()),"lattice":format!("{:?}",model.lattice())},"geometry":{"orders":space.orders(),"gram":matrix(space.gram()),"generators":space.generators().iter().map(|g|json!({"order":g.order,"rotation":matrix(&g.rotation),"translation":vector(&g.translation),"twist":vector(&g.twist)})).collect::<Vec<_>>(),"sectors":geometry.sectors().iter().enumerate().map(|(si,s)|json!({"id":si,"factors":s.factors(),"branes":s.fixed_branes().iter().enumerate().map(|(bi,b)|json!({"id":bi,"element":element(b.element()),"point":vector(b.locus().point()),"invariant_lattice":b.locus().invariant_lattice().iter().map(vector).collect::<Vec<_>>(),"centralizer":b.centralizer().generators(space).expect("validated centralizer").iter().map(element).collect::<Vec<_>>(),"centralizer_presentation":b.centralizer_presentation().iter().map(element).collect::<Vec<_>>()})).collect::<Vec<_>>()})).collect::<Vec<_>>(),"wilson_relations":{"orders":geometry.wilson_relations().orders().iter().map(|n|n.as_ref().map(integer)).collect::<Vec<_>>(),"aliases":geometry.wilson_relations().aliases(),"relations":geometry.wilson_relations().relations().iter().map(vector).collect::<Vec<_>>()}},"orbifold_group":{"elements":model.elements().iter().map(local).collect::<Vec<_>>(),"centralizers":model.centralizers().iter().map(|c|c.iter().map(local).collect::<Vec<_>>()).collect::<Vec<_>>(),"supercharges":model.supercharges().iter().map(vector).collect::<Vec<_>>(),"modular_checks":model.modular_checks().iter().map(|c|json!({"indices":c.indices(),"prefactor":integer(c.prefactor()),"value":rational(c.value())})).collect::<Vec<_>>()},"sectors":solved.sectors().iter().enumerate().map(|(si,s)|json!({"id":si,"factors":s.factors(),"twist":vector(s.twist()),"a_left":rational(s.modes().vacuum().left()),"a_right":rational(s.modes().vacuum().right()),"left_modes":modes(s.modes().left()),"right_modes":modes(s.modes().right()),"right_shells":shells(s.right_shells()),"right_movers":halves(s.right_movers()),"tachyon_shells":shells(s.tachyon_shells()),"tachyon_movers":halves(s.tachyon_movers()),"tachyon_masses":ratios(s.tachyon_masses()),"branes":s.branes().iter().enumerate().map(|(bi,b)|json!({"id":bi,"element":element(b.element()),"left_shells":shells(b.left_shells()),"left_movers":halves(b.left_movers()),"states":states(b.states()),"tachyon_shells":b.tachyon_shells().iter().map(|s|shells(s)).collect::<Vec<_>>(),"tachyons":states(b.tachyons())})).collect::<Vec<_>>()})).collect::<Vec<_>>(),"spectrum":spectrum(r.spectrum()),"anomalies":r.anomalies().map(anomalies).unwrap_or_else(||json!({"status":"not_requested"})),"susy":status(r.susy(),|_|json!({"available":true,"max_degree":3}))})
 }
 pub fn error(e: &ComputeError) -> Value {
-    let category = match e {
+    if matches!(e, ComputeError::Model(_)) {
+        return legacy_scan_error(e, "embedding");
+    }
+    json!({"status":"error","category":legacy_category(e),"message":e.to_string()})
+}
+fn legacy_category(e: &ComputeError) -> &'static str {
+    match e {
         ComputeError::Model(_) => "model",
         ComputeError::Physics(_) => "physics",
         ComputeError::Anomalies(_) => "anomalies",
         ComputeError::Susy(_) => "susy",
         ComputeError::InvalidOptions => "input_error",
         ComputeError::Filtered(_) => "filtered",
-    };
-    json!({"status":"error","category":category,"message":e.to_string()})
+    }
+}
+pub fn legacy_scan_error(e: &ComputeError, stage: &str) -> Value {
+    let mut record = scan_error(e, stage);
+    record["scan_category"] = record["category"].clone();
+    record["category"] = json!(legacy_category(e));
+    record
 }
 pub fn scan_error(e: &ComputeError, stage: &str) -> Value {
     use orbifolder_core::{anomalies::AnomalyError, physics_engine::PhysicsError, susy::SusyError};
@@ -367,6 +378,12 @@ pub fn scan_error(e: &ComputeError, stage: &str) -> Value {
             ("physics_invalid", "embedding_order")
         }
         ComputeError::Model(ModelError::WilsonRelation) => ("physics_invalid", "wilson_relation"),
+        ComputeError::Model(ModelError::UnsupportedWilsonPhase { .. }) => {
+            ("unsupported", "unsupported_wilson_phase")
+        }
+        ComputeError::Model(ModelError::UnsupportedTheoryGeometry(_)) => {
+            ("unsupported", "unsupported_theory_geometry")
+        }
         ComputeError::Model(ModelError::ModularInvariance { .. }) => {
             ("physics_invalid", "modular_invariance")
         }
@@ -395,6 +412,16 @@ pub fn scan_error(e: &ComputeError, stage: &str) -> Value {
     let mut data = json!({"status":"error","category":category,"code":code,"stage":stage,"message":e.to_string()});
     if let ComputeError::Model(ModelError::ModularInvariance { left, right, value }) = e {
         data["slots"] = json!([left, right]);
+        data["value"] = rational(value);
+    }
+    if let ComputeError::Model(ModelError::UnsupportedWilsonPhase {
+        relation,
+        slot,
+        value,
+    }) = e
+    {
+        data["relation"] = json!(relation);
+        data["slot"] = json!(slot);
         data["value"] = rational(value);
     }
     data

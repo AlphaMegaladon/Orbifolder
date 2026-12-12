@@ -1,6 +1,7 @@
 use super::{ElementSpec, Geometry, ModelError, SpaceGroup, SpaceGroupElement};
 use crate::math_core::{
-    GaugeLattice, GaugeVector, Matrix, Phase, Rational, RightWeight, TorusVector, Vector,
+    DnClass, GaugeLattice, GaugeVector, Matrix, Phase, Rational, RightWeight, TorusVector, Vector,
+    so8_class,
 };
 use num_bigint::BigInt;
 use num_integer::Integer;
@@ -15,6 +16,7 @@ pub enum TheorySpec {
 pub enum TorsionPolicy {
     Disabled,
     SusyPhaseContract,
+    /// Reserved for compatibility. Projection no longer accepts ignored phases.
     StoredNotApplied,
 }
 
@@ -208,7 +210,6 @@ pub struct OrbifoldGroup {
     theory: TheorySpec,
     elements: Vec<LocalElement>,
     centralizers: Vec<Vec<LocalElement>>,
-    supercharges: Vec<RightWeight>,
     checks: Vec<ModularCheck>,
 }
 impl OrbifoldGroup {
@@ -240,7 +241,7 @@ impl OrbifoldGroup {
         &self.centralizers
     }
     pub fn supercharges(&self) -> &[RightWeight] {
-        &self.supercharges
+        self.geometry.supercharges()
     }
     pub fn modular_checks(&self) -> &[ModularCheck] {
         &self.checks
@@ -249,12 +250,11 @@ impl OrbifoldGroup {
         &self.spec.torsion
     }
     pub fn torsion_policy(&self) -> TorsionPolicy {
-        if !self.spec.torsion.enabled {
-            TorsionPolicy::Disabled
-        } else if self.theory == TheorySpec::Susy {
+        if self.spec.torsion.enabled && self.theory == TheorySpec::Susy {
             TorsionPolicy::SusyPhaseContract
         } else {
-            TorsionPolicy::StoredNotApplied
+            // Only trivial torsion can reach the non-SUSY projector.
+            TorsionPolicy::Disabled
         }
     }
     pub fn projection_torsion_phase(
@@ -262,9 +262,6 @@ impl OrbifoldGroup {
         g: &SpaceGroupElement,
         h: &SpaceGroupElement,
     ) -> Result<Phase, ModelError> {
-        if self.torsion_policy() == TorsionPolicy::StoredNotApplied {
-            return Err(ModelError::UnsupportedTorsionProjection);
-        }
         self.spec
             .torsion
             .abstract_phase(self.geometry.space_group(), g, h)
@@ -299,8 +296,7 @@ fn local(
     })
 }
 
-/// Validate a parent-lattice embedding. An Arc allows many independent models to
-/// share a certified immutable geometry without global caches or mutations.
+/// Orders for the three shifts and six Wilson lines in the pure-rotation profile.
 pub fn embedding_orders(geometry: &Geometry) -> [BigInt; 9] {
     let orders = geometry.space_group().orders();
     std::array::from_fn(|index| {
@@ -314,26 +310,73 @@ pub fn embedding_orders(geometry: &Geometry) -> [BigInt; 9] {
     })
 }
 
+impl Geometry {
+    /// Check only the geometry and spin lift. The gauge embedding and
+    /// discrete torsion still need validation for each model.
+    pub fn check_embedding_geometry(&self, theory: TheorySpec) -> Result<(), ModelError> {
+        self.check_rotation_profile()?;
+        let group = self.space_group();
+        let compatible = match theory {
+            TheorySpec::Susy => !self.supercharges().is_empty(),
+            TheorySpec::NonSusy => {
+                // Spacetime classification in spectrum.rs uses factor zero as
+                // the Witten involution. An arbitrary SUSY-breaking twist won't do.
+                let first = &group.generators()[0];
+                first.order == 2
+                    && &first.rotation == group.rotation([0; 3])?
+                    && so8_class(&first.twist) == Some(DnClass::Vector)
+            }
+        };
+        if !compatible {
+            return Err(ModelError::UnsupportedTheoryGeometry(theory));
+        }
+        Ok(())
+    }
+
+    fn check_rotation_profile(&self) -> Result<(), ModelError> {
+        if self
+            .space_group()
+            .generators()
+            .iter()
+            .any(|g| g.translation != TorusVector::zero())
+        {
+            return Err(ModelError::UnsupportedEmbedding);
+        }
+        Ok(())
+    }
+}
+
 pub(super) fn embedding_support(
     geometry: &Geometry,
     spec: &EmbeddingSpec,
+    theory: Option<TheorySpec>,
 ) -> Result<(), ModelError> {
-    let group = geometry.space_group();
     if spec.lattice == GaugeLattice::D8xD8 {
         return Err(ModelError::UnsupportedGaugeLattice);
     }
-    // Roto-translations require separate Narain/embedding references; geometry
-    // itself supports them, but this embedding contract covers pure twist lifts.
-    if group
-        .generators()
-        .iter()
-        .any(|g| g.translation != TorusVector::zero())
-    {
-        return Err(ModelError::UnsupportedEmbedding);
+    match theory {
+        Some(theory) => geometry.check_embedding_geometry(theory)?,
+        None => geometry.check_rotation_profile()?,
     }
-    spec.torsion.validate(group)
+    spec.torsion.validate(geometry.space_group())?;
+    // In section coordinates all exponents are integral. Integer
+    // coefficients therefore contribute zero modulo one.
+    if theory == Some(TheorySpec::NonSusy)
+        && spec.torsion.enabled
+        && spec
+            .torsion
+            .coefficients
+            .entries()
+            .iter()
+            .any(|x| !x.is_integer())
+    {
+        return Err(ModelError::UnsupportedTorsionProjection);
+    }
+    Ok(())
 }
 
+/// Theory-independent algebraic checks. Use `validate_embedding_for_theory`
+/// for a spectrum preflight, including the spin lift and torsion policy.
 pub fn validate_embedding(
     geometry: &Geometry,
     spec: &EmbeddingSpec,
@@ -352,6 +395,23 @@ pub fn validate_embedding_detailed(
     geometry: &Geometry,
     spec: &EmbeddingSpec,
 ) -> Result<Vec<ModularCheck>, Box<EmbeddingFailure>> {
+    validate(geometry, spec, None)
+}
+
+/// Check the same embedding conditions as `embed` without building local elements.
+pub fn validate_embedding_for_theory(
+    geometry: &Geometry,
+    spec: &EmbeddingSpec,
+    theory: TheorySpec,
+) -> Result<Vec<ModularCheck>, Box<EmbeddingFailure>> {
+    validate(geometry, spec, Some(theory))
+}
+
+fn validate(
+    geometry: &Geometry,
+    spec: &EmbeddingSpec,
+    theory: Option<TheorySpec>,
+) -> Result<Vec<ModularCheck>, Box<EmbeddingFailure>> {
     let failed = |error, slots, vector: Option<GaugeVector>| {
         Box::new(EmbeddingFailure {
             error,
@@ -359,7 +419,7 @@ pub fn validate_embedding_detailed(
             scaled_vector: vector.map(Box::new),
         })
     };
-    embedding_support(geometry, spec).map_err(|error| failed(error, Vec::new(), None))?;
+    embedding_support(geometry, spec, theory).map_err(|error| failed(error, Vec::new(), None))?;
     let group = geometry.space_group();
     let orders = embedding_orders(geometry);
     for (i, order) in orders[..3].iter().enumerate() {
@@ -390,23 +450,61 @@ pub fn validate_embedding_detailed(
             ));
         }
     }
-    for relation in relations.relations() {
-        let combined = wilson(relation, &spec.wilson_lines);
-        if !spec.lattice.contains(&combined) {
-            let slots = relation
-                .coordinates()
-                .iter()
-                .enumerate()
-                .filter_map(|(index, coefficient)| (!coefficient.is_zero()).then_some(index + 3))
-                .collect();
-            return Err(failed(ModelError::WilsonRelation, slots, Some(combined)));
-        }
-    }
     let vectors = spec
         .shifts
         .iter()
         .chain(&spec.wilson_lines)
         .collect::<Vec<_>>();
+    let mut phase_failure = None;
+    for (index, relation) in relations.relations().iter().enumerate() {
+        if relation.coordinates().iter().all(Rational::is_zero) {
+            continue;
+        }
+        let combined = wilson(relation, &spec.wilson_lines);
+        if combined.coordinates().iter().all(Rational::is_zero) {
+            continue;
+        }
+        let affected_slots = || {
+            relation
+                .coordinates()
+                .iter()
+                .enumerate()
+                .filter_map(|(index, coefficient)| (!coefficient.is_zero()).then_some(index + 3))
+                .collect::<Vec<_>>()
+        };
+        if !spec.lattice.contains(&combined) {
+            return Err(failed(
+                ModelError::WilsonRelation,
+                affected_slots(),
+                Some(combined),
+            ));
+        }
+        // The half bilinear in the vacuum phase must be well defined
+        // modulo one on each (R_i - I)e_j relation. Testing on generators
+        // suffices by bilinearity. Defer this support error until all hard
+        // lattice and modular failures have been ruled out.
+        if phase_failure.is_none() {
+            for (slot, row) in vectors.iter().enumerate() {
+                let value = combined.dot(row);
+                if !value.is_even_integer() {
+                    let mut slots = affected_slots();
+                    if !slots.contains(&slot) {
+                        slots.push(slot);
+                    }
+                    phase_failure = Some(failed(
+                        ModelError::UnsupportedWilsonPhase {
+                            relation: index,
+                            slot,
+                            value,
+                        },
+                        slots,
+                        Some(combined),
+                    ));
+                    break;
+                }
+            }
+        }
+    }
     let mut twists = group
         .generators()
         .iter()
@@ -438,6 +536,9 @@ pub fn validate_embedding_detailed(
             });
         }
     }
+    if let Some(failure) = phase_failure {
+        return Err(failure);
+    }
     Ok(checks)
 }
 
@@ -447,7 +548,8 @@ pub fn embed(
     theory: TheorySpec,
 ) -> Result<OrbifoldGroup, ModelError> {
     let geometry = geometry.into();
-    let checks = validate_embedding(&geometry, &spec)?;
+    let checks =
+        validate_embedding_for_theory(&geometry, &spec, theory).map_err(|failure| failure.error)?;
     let group = geometry.space_group();
     let mut elements = Vec::new();
     let mut centralizers = Vec::new();
@@ -463,11 +565,6 @@ pub fn embed(
             );
         }
     }
-    let twists = group
-        .generators()
-        .each_ref()
-        .map(|generator| generator.twist.clone());
-    let supercharges = invariant_supercharges(&twists);
     // A validated object is the status proof; no mutable CheckStatus flags.
     Ok(OrbifoldGroup {
         geometry,
@@ -475,7 +572,6 @@ pub fn embed(
         theory,
         elements,
         centralizers,
-        supercharges,
         checks,
     })
 }

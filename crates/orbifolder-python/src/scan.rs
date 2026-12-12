@@ -1,6 +1,6 @@
 use super::*;
 use orbifolder_core::geometry::{
-    PrefixError, PrefixMasker, PrefixSpec, embedding_orders, validate_embedding_detailed,
+    PrefixError, PrefixMasker, PrefixSpec, embedding_orders, validate_embedding_for_theory,
 };
 use orbifolder_core::math_core::{GaugeVector, Rational};
 use orbifolder_data::Exact;
@@ -150,11 +150,11 @@ pub(super) fn filtered_data(result: &execution::FilteredResult) -> Value {
 }
 
 fn failure_data(failure: &execution::ScanFailure, legacy: bool) -> Value {
-    let mut record = orbifolder_data::scan_error(&failure.error, failure.provenance.stage);
-    if legacy {
-        record["scan_category"] = record["category"].clone();
-        record["category"] = orbifolder_data::error(&failure.error)["category"].clone();
-    }
+    let mut record = if legacy {
+        orbifolder_data::legacy_scan_error(&failure.error, failure.provenance.stage)
+    } else {
+        orbifolder_data::scan_error(&failure.error, failure.provenance.stage)
+    };
     record["provenance"] = orbifolder_data::provenance(&failure.provenance, None);
     record
 }
@@ -164,9 +164,22 @@ pub(super) fn scan_exception(
     failure: &execution::ScanFailure,
     legacy: bool,
 ) -> PyErr {
-    let data = failure_data(failure, legacy);
-    let error = ModelError::new_err(failure.error.to_string());
-    for key in ["category", "scan_category", "code", "stage", "provenance"] {
+    model_exception(py, failure_data(failure, legacy))
+}
+
+fn model_exception(py: Python<'_>, data: Value) -> PyErr {
+    let error = ModelError::new_err(data["message"].as_str().unwrap_or("model error").to_owned());
+    for key in [
+        "category",
+        "scan_category",
+        "code",
+        "stage",
+        "provenance",
+        "relation",
+        "slot",
+        "value",
+        "slots",
+    ] {
         if let Some(value) = data.get(key) {
             if let Ok(native) = value_output(py, value) {
                 let _ = error.value(py).setattr(key, native);
@@ -301,7 +314,10 @@ fn prefix_error(py: Python<'_>, error: PrefixError) -> PyErr {
             let _ = result.value(py).setattr("code", "prefix_state_limit");
             result
         }
-        PrefixError::Model(error) => core_error(py, execution::ComputeError::Model(error)),
+        PrefixError::Model(error) => model_exception(
+            py,
+            orbifolder_data::error(&execution::ComputeError::Model(error)),
+        ),
     }
 }
 
@@ -366,6 +382,11 @@ pub(super) struct PyPreparedRequest {
 impl PyGeometry {
     fn embedding_profile(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
         let relations = self.geometry.wilson_relations();
+        let support = match self.geometry.check_embedding_geometry(self.theory.into()) {
+            Ok(()) => json!({"theory":self.theory,"status":"supported"}),
+            Err(error) => json!({"theory":self.theory,"status":"unsupported",
+                "error":orbifolder_data::scan_error(&execution::ComputeError::Model(error),"embedding")}),
+        };
         let orders = embedding_orders(&self.geometry);
         let twists = self
             .geometry
@@ -391,9 +412,12 @@ impl PyGeometry {
             py,
             &json!({
                 "schema_version":1,"shift_orders":self.geometry.space_group().orders(),
+                "geometry_support":support,
                 "wilson_orders":relations.orders().iter().map(|order| order.as_ref().map(orbifolder_data::integer)).collect::<Vec<_>>(),
                 "wilson_aliases":relations.aliases(),
                 "wilson_relations":relations.relations().iter().map(orbifolder_data::vector).collect::<Vec<_>>(),
+                "wilson_phase_pairing":{"relation_source":"wilson_relations","slots":[0,1,2,3,4,5,6,7,8],"modulus":2},
+                "invariant_supercharges":self.geometry.supercharges().len(),
                 "wilson_quotient":{"basis_columns":orbifolder_data::matrix(relations.quotient_basis()),
                     "coordinate_transform":orbifolder_data::matrix(relations.quotient_coordinates()),
                     "orders":relations.quotient_orders().iter().map(|order| order.as_ref().map(orbifolder_data::integer)).collect::<Vec<_>>(),
@@ -507,8 +531,13 @@ impl PyGeometry {
                 0,
             )?,
         )?;
-        let validated =
-            py.detach(|| validate_embedding_detailed(&self.geometry, &model.request.embedding));
+        let validated = py.detach(|| {
+            validate_embedding_for_theory(
+                &self.geometry,
+                &model.request.embedding,
+                model.request.theory,
+            )
+        });
         value_output(
             py,
             &match validated {
@@ -542,10 +571,8 @@ impl PyGeometry {
         basis: Option<&Bound<'_, PyAny>>,
         max_states: usize,
     ) -> PyResult<PyPrefixMasker> {
-        let embedding = self
-            .read_embedding(py, embedding)?
-            .embedding()
-            .map_err(input_error)?;
+        let data = self.read_embedding(py, embedding)?;
+        let embedding = data.embedding().map_err(input_error)?;
         let alphabet = exact_list(py, alphabet)?
             .into_iter()
             .map(|entry| entry.0)
@@ -589,7 +616,14 @@ impl PyGeometry {
             max_states,
         };
         let inner = py
-            .detach(|| PrefixMasker::prepare(&self.geometry, &embedding, spec))
+            .detach(|| {
+                PrefixMasker::prepare_for_theory(
+                    &self.geometry,
+                    &embedding,
+                    data.theory.into(),
+                    spec,
+                )
+            })
             .map_err(|error| prefix_error(py, error))?;
         Ok(PyPrefixMasker { inner })
     }

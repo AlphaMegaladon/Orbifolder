@@ -73,7 +73,10 @@ impl From<SusyError> for ComputeError {
 }
 impl std::fmt::Display for ComputeError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{self:?}")
+        match self {
+            Self::Model(error) => write!(f, "Model({error})"),
+            _ => write!(f, "{self:?}"),
+        }
     }
 }
 impl std::error::Error for ComputeError {}
@@ -196,8 +199,8 @@ fn evaluate_with_spectrum(
     )
     .map_err(|error| failure(error.into(), &provenance))?;
     let susy = request.theory == TheorySpec::Susy;
-    provenance.supercharges = Some(if susy { model.supercharges().len() } else { 0 });
-    provenance.tachyon_excluded_by_theory = susy;
+    provenance.supercharges = Some(model.supercharges().len());
+    provenance.tachyon_excluded_by_theory = susy && !model.supercharges().is_empty();
     if !susy && options.tachyons != TachyonSearch::Off {
         provenance.tachyon_search = Some(options.tachyons);
     }

@@ -1,7 +1,14 @@
 # Dokumentation
 
-Für den aktuellen Checkout zuerst diese Dokumente lesen:
+Für den aktuellen Stand sind folgende Dokumente relevant.
 
+- Der [Changelog](../CHANGELOG.md) fasst die Kompatibilitätsänderungen in 0.2.1 zusammen.
+- Die [physikalische Vorprüfung](19_physikalische_vorpruefung.md) erklärt die
+  Änderungen seit dem Audit, die Fehlercodes und die Auswirkungen auf alte Suchläufe.
+- Der [Audit vom 11. Dezember 2026](18_radikaler_audit_2026-12-11.md) dokumentiert
+  Physik-Gegenproben, RL-Befunde, CPU- und GPU-Messungen und die Abnahmegrenzen.
+- Der [Arbeitsplan für v0.3.0](17_release_0_3_0_plan.md) bündelt Referenzfälle,
+  nächste Implementierungsschritte und Abnahmekriterien für Geometrie und Einbettung.
 - [PyPI-Veröffentlichung und GitHub-Environment](./15_pypi_publishing.md):
   konkrete Publisher-Felder, Protection Rules, Testlauf und Release-Runner.
 - [Portierungs- und Paketierungsreview vom 2026-11-15](./14_precommit_review.md):

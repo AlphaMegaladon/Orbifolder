@@ -3,10 +3,16 @@ from email.parser import BytesParser
 from pathlib import Path, PurePosixPath
 import sys
 import tarfile
+import tomllib
 import zipfile
 
 
 def main():
+    root = Path(__file__).resolve().parents[1]
+    version = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    for crate in (root / "crates").glob("orbifolder-*/Cargo.toml"):
+        assert tomllib.loads(crate.read_text(encoding="utf-8"))["package"]["version"] == version, crate
+    assert f"version: {version}" in (root / "CITATION.cff").read_text(encoding="utf-8").splitlines()
     paths = sorted(Path(sys.argv[1] if len(sys.argv) > 1 else "dist").glob("orbifolder-*"))
     assert paths, "No distributions found"
     for path in paths:
@@ -31,12 +37,14 @@ def main():
         for name in ("__init__.py", "__init__.pyi", "_native.pyi", "py.typed", "presets/Z3.json", "presets/Z6-II.json", "presets/Z3xZ3.json"):
             assert prefix + name in names, (path, name)
         if not wheel:
+            assert "CHANGELOG.md" in names
             assert "tests/ground_truth/geometry_inputs.json" in names
             assert len([n for n in names if n.startswith("tests/ground_truth/fixtures/") and n.endswith(".json")]) == 7
         for notice in ("LICENSE", "CITATION.cff", "THIRD_PARTY_NOTICES.md"):
             assert any(n == notice or n.endswith("/" + notice) for n in names), (path, notice)
         msg = BytesParser().parsebytes(metadata)
         assert msg["Name"] == "orbifolder"
+        assert msg["Version"] == version, (path, msg["Version"], version)
         assert msg["Author"] == "Martin Wimmer"
         assert msg["License"] == "GPL-3.0-or-later"
         assert msg["Requires-Python"] == ">=3.11"

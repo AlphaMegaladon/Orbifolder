@@ -37,3 +37,17 @@ gebauten C++-Probes auf dem aktuellen Rechner wiederholt. Median: Rust seriell
 Der C++-Probe-Batch benötigt 13,183 s bei anderem Messumfang. Vollständiger
 Python-Export kostet zusätzlich 9,642 s. Interpretation und Grenzen:
 [Portierungs-/Paketierungsreview](../../docs/14_precommit_review.md).
+
+## Physikalische Regressionen ab 0.2.1
+
+Nach Installation des Wheels vergleicht `python tests/benchmark/check_wilson_phases.py`
+die Vorprüfung, die Präfixmasken und die Spektren mit den eingefrorenen
+Gegenproben. Der Standardlauf braucht weder das RL-Projekt noch die
+ursprünglichen C++-Programme. `python tests/ground_truth/audit_affine.py --mode guard`
+prüft die Grenze für affine Einbettungen. Beide Läufe gehören zur
+[Linux-Releaseprüfung](../verify_release.sh).
+
+Die optionalen Katalogdaten und der Umfang der Vergleiche sind im
+[Bericht zur Vorprüfung](../../docs/19_physikalische_vorpruefung.md) beschrieben.
+Die älteren Skripte `release_020.py` und `audit_wilson.py` setzen für ihre
+historischen Spektrumsvergleiche das unveränderte 0.2.0-Paket voraus.

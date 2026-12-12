@@ -1,6 +1,6 @@
 //! Exact reachability for one affine embedding vector. The per-depth key is the
 //! residual polynomial: constant residues and only the live Gram frontier.
-use super::{EmbeddingSpec, Geometry, ModelError, embedding_orders};
+use super::{EmbeddingSpec, Geometry, ModelError, TheorySpec, embedding_orders};
 use crate::math_core::{GaugeLattice, GaugeVector, Rational};
 use num_bigint::BigInt;
 use num_integer::Integer;
@@ -412,10 +412,30 @@ impl Compiler {
 }
 
 impl PrefixMasker {
+    /// Theory-neutral counterpart of `validate_embedding`.
     pub fn prepare(
         geometry: &Geometry,
         embedding: &EmbeddingSpec,
         spec: PrefixSpec,
+    ) -> Result<Self, PrefixError> {
+        Self::compile(geometry, embedding, spec, None)
+    }
+
+    /// Prefixes with at least one completion supported for this theory.
+    pub fn prepare_for_theory(
+        geometry: &Geometry,
+        embedding: &EmbeddingSpec,
+        theory: TheorySpec,
+        spec: PrefixSpec,
+    ) -> Result<Self, PrefixError> {
+        Self::compile(geometry, embedding, spec, Some(theory))
+    }
+
+    fn compile(
+        geometry: &Geometry,
+        embedding: &EmbeddingSpec,
+        spec: PrefixSpec,
+        theory: Option<TheorySpec>,
     ) -> Result<Self, PrefixError> {
         let PrefixSpec {
             slots,
@@ -439,7 +459,8 @@ impl PrefixMasker {
                 "distinct slots and alphabet and a positive state limit required",
             ));
         }
-        super::embedding::embedding_support(geometry, embedding).map_err(PrefixError::Model)?;
+        super::embedding::embedding_support(geometry, embedding, theory)
+            .map_err(PrefixError::Model)?;
         let domains: [Vec<usize>; WIDTH] = domains
             .unwrap_or_else(|| vec![(0..alphabet.len()).collect(); WIDTH])
             .try_into()
@@ -518,21 +539,35 @@ impl PrefixMasker {
         }
         for relation in geometry.wilson_relations().relations() {
             let weights = relation.coordinates();
+            if weights.iter().all(Rational::is_zero) {
+                continue;
+            }
             let combine = |pick: &dyn Fn(&Affine) -> GaugeVector| {
                 (0..6).fold(GaugeVector::zero(), |sum, index| {
                     sum.add(&pick(&rows[index + 3]).scale(&weights[index]))
                 })
             };
-            lattice_forms(
-                &Affine {
-                    center: combine(&|row| row.center.clone()),
-                    directions: std::array::from_fn(|index| {
-                        combine(&|row| row.directions[index].clone())
-                    }),
-                },
-                embedding.lattice,
-                &mut polys,
-            )?;
+            let combined = Affine {
+                center: combine(&|row| row.center.clone()),
+                directions: std::array::from_fn(|index| {
+                    combine(&|row| row.directions[index].clone())
+                }),
+            };
+            let zero = GaugeVector::zero();
+            if combined.center == zero && combined.directions.iter().all(|v| v == &zero) {
+                continue;
+            }
+            lattice_forms(&combined, embedding.lattice, &mut polys)?;
+            // Same vacuum-phase condition as the concrete embedding, including
+            // cross terms when both the relation and its partner vary.
+            for row in &rows {
+                polys.insert(Polynomial::product(
+                    &combined,
+                    row,
+                    &Rational::ZERO,
+                    BigInt::from(1),
+                )?);
+            }
         }
         let generators = geometry.space_group().generators();
         for left in 0..9 {

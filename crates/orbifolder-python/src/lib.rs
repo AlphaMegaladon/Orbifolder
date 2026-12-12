@@ -104,14 +104,6 @@ fn value_output(py: Python<'_>, v: &Value) -> PyResult<Py<PyAny>> {
         }
     }
 }
-fn core_error(py: Python<'_>, e: execution::ComputeError) -> PyErr {
-    let data = orbifolder_data::error(&e);
-    let err = ModelError::new_err(e.to_string());
-    let _ = err
-        .value(py)
-        .setattr("category", data["category"].as_str().unwrap_or("model"));
-    err
-}
 #[pyclass(name = "Geometry", frozen)]
 struct PyGeometry {
     data: GeometryData,

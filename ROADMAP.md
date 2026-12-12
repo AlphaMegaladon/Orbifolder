@@ -5,6 +5,112 @@ Dies ist eine Sammlung zukünftiger Arbeitsbereiche, keine Zusage bereits
 implementierter Funktionen oder eines vollständigen Ports der C++-Programme.
 Der aktuelle Umfang steht im [Portierungs- und Paketierungsreview](./docs/14_precommit_review.md).
 
+## Nächste Ausbaustufe nach v0.2.1
+
+Version 0.2.1 führt eine hinreichende Phasenbedingung für reine Drehungen ein.
+Die [physikalische Vorprüfung](docs/19_physikalische_vorpruefung.md) erklärt,
+wie sich diese Grenze auf bestehende Modelle auswirkt.
+
+Für v0.3.0 haben die Eicheinbettung von Rototranslationen, die Klärung
+gekoppelter Wilsonlinien und ein aus Python nutzbarer Geometriekatalog
+Priorität. Der Arbeitsplan enthält Referenzeingaben, offene Physikfragen und
+Abnahmekriterien. Er beschreibt auch den Versuch eines Eichalgebra-Vorfilters
+und die spätere Erweiterung auf gezielte Materiespektren.
+[Arbeitsplan für v0.3.0](docs/17_release_0_3_0_plan.md)
+
+## Eicheinbettungen für Rototranslationen
+
+Version 0.2.1 enthält [zehn C++-Referenzfälle und fünf Gegenproben](docs/evidence/affine_z2xz2_cpp_020.json).
+Die [Regression](tests/ground_truth/audit_affine.py) prüft mit `--mode guard`,
+dass die Bibliothek diese Geometrien als Eingaben verarbeiten kann und
+affine Einbettungen weiterhin als nicht unterstützt ausweist. Für v0.3.0 ist
+die Prüfung der affinen Einbettungen bis zum 4D-Spektrum vorgesehen.
+
+Die archivierten SUSY- und non-SUSY-Kataloge enthalten dieselben 138 räumlichen
+Geometrien. Bei 60 sind die sechs Translationskoordinaten jedes Twistgenerators
+null, bei 78 besitzt mindestens ein Twistgenerator eine Verschiebung.
+Die Rust-Geometrie verarbeitet solche Generatoren bereits. In v0.2.0 meldet
+`validate_embedding` bei einer Generatorverschiebung ausdrücklich
+`UnsupportedEmbedding`. Für die 60 reinen Drehungen lässt sich die Abdeckung
+bereits mit v0.2.0 je Theorie und Geometrie gegen Referenzspektren prüfen.
+[Geometrie und Einbettungsgrenze](docs/05_geometry_verification.md#bewusste-abdeckungsgrenzen)
+· [Prüfung im Rust-Code](crates/orbifolder-core/src/geometry/embedding.rs#L313)
+
+**Reproduzierbare Ausgangsfälle.** Die Tabelle zeigt `spectrum.field_count`
+aus der [C++-Referenzrechnung](tests/ground_truth/probes/oracle.cpp).
+Beide Varianten verwenden ihre mitgelieferten Modell-Shifts. Im dritten Fall
+setzt man in der orthonormalen Eichbasis W₁ = W₂ = W₃ = (0¹², ½, ½, ½, ½).
+Alle übrigen Wilsonlinien sind null.
+
+| Z₂×Z₂-Geometrie | Wilsonlinien | SUSY E₈×E₈ | non-SUSY SO(16)×SO(16) |
+| --- | --- | ---: | ---: |
+| (1,2) | alle null | 424 | 664 |
+| (10,2) | alle null | 184 | 304 |
+| (10,2) | W₁ = W₂ = W₃ wie oben | 144 | 282 |
+
+Bei (1,2) ist der Generator um e₂/2 verschoben. Der Katalog gibt W₂ Ordnung 1.
+Bei (10,2) beträgt die Verschiebung (e₁ + e₂)/2, und die gekoppelten Linien
+W₁, W₂ und W₃ erlauben Ordnung 2. Hier lässt sich der Beitrag (W₁ + W₂)/2
+zum lokalen Eichshift direkt prüfen. Der SUSY-Lauf für (1,2) meldete beim
+Berechnen einer Yukawa-Kopplung eine separate Metrikwarnung.
+Die [Anleitung zur Oracle-Reproduktion](tests/ground_truth/README.md)
+beschreibt die separat benötigten C++-Quellen. Die Geometriedateien
+heißen `Geometry_Z2xZ2_1_2.txt` und `Geometry_Z2xZ2_10_2.txt`.
+
+**Prüfauftrag.** Aus den affinen Raumgruppenrelationen die Bedingungen an
+Shifts und Wilsonlinien sowie die zulässigen Koeffizientenperioden herleiten.
+Lokale Eichshifts und Projektionsphasen für die Referenzfälle einzeln prüfen,
+anschließend die 4D-Eichfaktoren und Feldmultiplizitäten mit C++ vergleichen.
+Eine gezielt verletzte Relation als Negativtest aufnehmen. Die bestätigte
+Abdeckung je Geometrie und Theorie ausweisen, einschließlich eigener
+Referenzmodelle für SUSY Spin(32)/ℤ₂.
+
+## Gekoppelte Wilsonlinien auf Z₄ als Validierungsfrage für die nächste Version
+
+**Stand 0.2.1.** Für reine Drehungen prüft der Kern die Paarungen aller
+Wilsonrelationen mit den Shifts und Wilsonlinien. Für weitergehende
+Phasenkonventionen und affine Generatoren bleibt die Frage offen.
+
+**Beobachtung mit Orbifolder 0.2.0.** Auf dem
+non-SUSY-Hintergrund SO(16) × SO(16), Z₄ (1,1), identifiziert die Raumgruppe
+die Paare W1/W2 und W3/W4. Der damalige Einbettungstest prüfte ihre Gleichheit
+modulo Eichgitter. Welche unterschiedlichen Gitterrepräsentanten dieser Paare
+sind in der implementierten Projektionsphasenkonvention konsistent?
+
+Im Lauf `z4_point_group_transfer_020` bestanden alle 30.000 ausgewerteten
+Einbettungen die Vorprüfung. Bei allen waren die Paare modulo Eichgitter
+gleich, bei keiner waren beide Paare komponentenweise identisch. Erst die
+Prüfung der 4D-Spektren meldete 86 Auswertungen als anomaliefrei. Diese Quote
+beschreibt die verwendete Suche. [Einbettungstest](crates/orbifolder-core/src/geometry/embedding.rs)
+
+**Gegenprobe.** Aus jedem der zwölf Suchjobs wurde je ein Fall mit bestandener
+und einer mit fehlgeschlagener Anomalieprüfung ausgewählt. Die 24 rationalen
+Modelleingaben, Vergleichswerte, Anomaliespuren und Quellhashes liegen im
+Repository. [Einzelbefunde und Auswahlverfahren](docs/evidence/z4_wilson_020.json)
+
+| Eingabe und Prüfung | Beobachtung |
+| --- | --- |
+| Originalvektoren, unveränderter C++-Katalog | Der Loader lehnte alle 24 Eingaben wegen der Wilsonlinien-Relationen vor der Spektrumberechnung ab. |
+| Dieselben Vektoren, C++-Katalogkopie mit `none` im Abschnitt `begin identical WLs` | Bei allen 24 stimmten einfache Eichfaktoren, U(1)-Anzahl sowie masselose und tachyonische Feldzahlen mit 0.2.0 überein. Für alle zwölf unter 0.2.0 auffälligen Fälle zeigen die C++-Spurdaten eine verletzte Anomaliebedingung. Der C++-Rückgabewert meldete elf davon als erfolgreich. |
+| Kontrollmodelle mit W2 := W1 und W4 := W3, unveränderter Katalog | Beide Implementierungen meldeten alle 24 Kontrollmodelle als anomaliefrei. Bei 13 änderte sich durch das Gleichsetzen die Zahl masseloser Felder. |
+
+**Reproduzierbarer Einzelfall.** Der erste Eintrag in den Einzelbefunden
+enthält den Legacy-Eingabetext im Feld `model`. Auf der orthonormalen
+Torusbasis dreht der räumliche Generator die drei Ebenen um +90°, +90° und
+−180°. Für die Originalvektoren zählt 0.2.0 614 masselose Felder. In der
+C++-Diagnose haben die drei SU(2)-Faktoren 23, 17 und 13 Dubletts. Mit den
+beiden exakt gleichgesetzten Paaren ergeben sich 822 masselose Felder.
+[Dokumentierter C++-Fehler im Anomalierückgabewert](tests/ground_truth/ANOMALY_VALIDATION_AUDIT.md)
+
+**Prüfauftrag.** Für diesen Einzelfall und einen anomaliefreien Originalfall
+die Phasen der gekoppelten Translationen in den verdrehten Sektoren unabhängig
+herleiten und mit den im Spektrum verwendeten Projektionen vergleichen. Dabei
+klären, ob eine zusätzliche Einbettungsbedingung fehlt, ob die
+Repräsentantenwahl eine andere Projektionsphase erfordert oder ob das Profil
+im Geltungsbereich der API eingeschränkt werden muss. Aus dem Ergebnis einen
+Regressionstest mit Original- und Kontrollvektoren ableiten und dokumentieren,
+welche Aussage `validate_embedding` vor der Spektrumberechnung erlaubt.
+
 ## Nächste mögliche Arbeitspakete
 
 1. **Phänomenologie:** Standardmodell-/PS-/SU(5)-Einbettungen, Hyperladungswahl,
