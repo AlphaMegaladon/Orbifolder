@@ -32,3 +32,18 @@ def inspect_api(text: str, path: Path) -> None:
     data = model.to_data()
     data["shifts"][0][0] = pair
     orbifolder.Model.from_data(data)
+
+
+def inspect_catalog() -> None:
+    entries = orbifolder.catalog.entries(profile="susy_spin32", affine=True, verified="spectrum")
+    key = entries[0]["id"]
+    assert_type(entries[0]["coverage"]["susy_spin32"]["source_sha256"], str)
+    geo = orbifolder.catalog.geometry(key, profile="susy_spin32")
+    data = orbifolder.catalog.standard_embedding(key, profile="susy_spin32")
+    assert_type(geo.build_model(**data), orbifolder.Model)
+    early = geo.gauge_algebra(**data)
+    if early["status"] == "verified":
+        assert_type(early["gauge_factors"], list[str])
+        assert_type(early["u1_count"], int)
+    else:
+        assert_type(early["error"]["category"], str)

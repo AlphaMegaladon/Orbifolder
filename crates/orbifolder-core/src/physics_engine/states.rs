@@ -3,8 +3,8 @@ use super::{
     enumerate_shell, shell::enumerate_ball,
 };
 use crate::{
-    geometry::{ElementSpec, LocalElement, OrbifoldGroup, SpaceGroupElement, TheorySpec},
-    math_core::{GaugeVector, Rational, RightWeight, TorusVector},
+    geometry::{LocalElement, OrbifoldGroup, SpaceGroupElement, TheorySpec},
+    math_core::{GaugeVector, Rational, RightWeight},
 };
 use std::collections::BTreeMap;
 
@@ -180,6 +180,8 @@ impl SolvedSectors {
     pub fn sectors(&self) -> &[SectorStates] {
         &self.sectors
     }
+    /// Local lifts of the active point-group generators followed by the six
+    /// primitive torus translations, in the order used by the gamma phases.
     pub fn gamma_generators(&self) -> &[LocalElement] {
         &self.gamma_generators
     }
@@ -385,23 +387,7 @@ fn solve_pass(
 ) -> Result<(SolvedSectors, Option<Rational>), PhysicsError> {
     let space = model.geometry().space_group();
     let twists = space.generators().each_ref().map(|g| g.twist.clone());
-    let mut gamma = Vec::new();
-    for i in 0..3 {
-        if space.orders()[i] > 1 {
-            let mut factors = [0; 3];
-            factors[i] = 1;
-            gamma.push(model.local_element(&space.element(ElementSpec {
-                factors,
-                translation: space.generators()[i].translation.clone(),
-            })?)?);
-        }
-    }
-    for i in 0..6 {
-        gamma.push(model.local_element(&space.element(ElementSpec {
-            factors: [0; 3],
-            translation: TorusVector::from_integers(std::array::from_fn(|j| i128::from(i == j))),
-        })?)?);
-    }
+    let gamma = model.projection_generators()?;
     let mut sectors = Vec::new();
     let mut cache = ShellCache::new();
     let mut flat = 0;

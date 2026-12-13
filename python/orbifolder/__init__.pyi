@@ -1,9 +1,10 @@
+from . import catalog as catalog
 from collections.abc import Sequence as _Sequence
 from fractions import Fraction as Fraction
 from os import PathLike as _PathLike
 from typing import Literal as _Literal, NotRequired as _NotRequired, Self as _Self, TypedDict as _TypedDict, final as _final, overload as _overload
 
-__all__ = ["BatchItem", "CompactSpectrum", "ComputeOptions", "Executor", "Field", "FilteredResult", "Geometry", "InputError", "Model", "ModelError", "ModelRequest", "PrefixMasker", "Result", "ExecutionError", "exact_data", "parse_legacy_models", "load_legacy_file", "__version__"]
+__all__ = ["catalog", "BatchItem", "CompactSpectrum", "ComputeOptions", "Executor", "Field", "FilteredResult", "Geometry", "InputError", "Model", "ModelError", "ModelRequest", "PrefixMasker", "Result", "ExecutionError", "exact_data", "parse_legacy_models", "load_legacy_file", "__version__"]
 __version__: str
 
 _Theory = _Literal["susy", "non_susy"]
@@ -61,6 +62,15 @@ class _Error(_TypedDict):
     slot: _NotRequired[int]
     slots: _NotRequired[list[int]]
     value: _NotRequired[_Rational]
+
+class _GaugeOK(_TypedDict):
+    status: _Literal["verified"]
+    gauge_factors: list[str]
+    u1_count: int
+
+class _GaugeError(_TypedDict):
+    status: _Literal["unknown", "failed"]
+    error: _Error
 
 class _Fi(_TypedDict):
     status: _Literal["computed", "not_applicable", "unsupported", "not_requested"]
@@ -273,6 +283,7 @@ class Geometry:
     def evaluate_batch_summaries(self, models: _Sequence[Model], *, threads: int | None = None, anomalies: bool = True) -> list[_SummaryOK | _SummaryError]: ...
     def build_model(self, *, label: str, lattice: str, shifts: _Sequence[_Sequence[_Exact]], wilson_lines: _Sequence[_Sequence[_Exact]], theory_name: _Theory | None = None, torsion: _Sequence[_Sequence[_Exact]] | None = None, rules: list[_Rule] | None = None) -> Model: ...
     def request(self, **embedding: object) -> ModelRequest: ...
+    def gauge_algebra(self, **embedding: object) -> _GaugeOK | _GaugeError: ...
     def validate_embedding(self, **embedding: object) -> dict[str, _JSON]: ...
     def embedding_profile(self) -> dict[str, _JSON]: ...
     def prepare_prefix_mask(self, *, embedding: _ModelData | dict[str, _JSON], slots: _Sequence[int], alphabet: _Sequence[_Exact], coordinate_domains: _Sequence[_Sequence[_Exact]] | None = None, basis: _Sequence[_Sequence[_Exact]] | None = None, max_states: int = 100_000) -> PrefixMasker: ...

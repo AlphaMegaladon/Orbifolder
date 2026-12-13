@@ -34,7 +34,7 @@ def main():
             if not wheel:
                 assert not name.endswith((".so", ".pyd", ".whl")), (path, name)
         prefix = "orbifolder/" if wheel else "python/orbifolder/"
-        for name in ("__init__.py", "__init__.pyi", "_native.pyi", "py.typed", "presets/Z3.json", "presets/Z6-II.json", "presets/Z3xZ3.json"):
+        for name in ("catalog.py", "catalog.pyi", "catalog.json", "catalog_coverage.json", "__init__.py", "__init__.pyi", "_native.pyi", "py.typed", "presets/Z3.json", "presets/Z6-II.json", "presets/Z3xZ3.json"):
             assert prefix + name in names, (path, name)
         if not wheel:
             assert "CHANGELOG.md" in names

@@ -11,15 +11,16 @@ classifiers, beta functions or full vacuum/mass-matrix workflows. See the
 [coverage and package review](https://github.com/AlphaMegaladon/Orbifolder/blob/main/docs/14_precommit_review.md) and
 [future work](https://github.com/AlphaMegaladon/Orbifolder/blob/main/ROADMAP.md).
 
-## Upgrading to 0.2.1
+## New in 0.3.0
 
-Version **0.2.1** fixes cases where changing the geometric representatives
-changed the spectrum, a theory override hid tachyons, or non-SUSY torsion
-was silently ignored. Some previously accepted inputs now return
-`unknown` during validation and an `unsupported` error during computation.
-Revalidate saved candidates and keep cached results separate by engine version.
-See the [release notes](https://github.com/AlphaMegaladon/Orbifolder/blob/v0.2.1/CHANGELOG.md)
-for the error codes and compatibility details.
+Choose from **138 spatial geometries**, including 78 with translated rotation
+generators. The wheel contains standard embeddings for SUSY E8×E8, SUSY
+Spin(32)/Z2 and non-SUSY SO(16)×SO(16). You can inspect the projected gauge
+algebra before computing matter. Existing presets and explicit inputs still work.
+
+[Release notes](https://github.com/AlphaMegaladon/Orbifolder/blob/v0.3.0/CHANGELOG.md)
+cover the supported affine phase convention, reference scope and compatibility.
+Revalidate saved models and include the engine version in cache keys.
 
 ## Install
 
@@ -86,6 +87,43 @@ SUSY presets include the discrete selection rules configured in the reference
 geometries. Those three geometries configure no R operators; explicit R
 profiles are tested separately. A preset does not add unconfigured R rules.
 
+## Spatial catalog and gauge algebra
+
+```python
+from orbifolder import catalog
+
+profile = "susy_e8xe8"
+rows = catalog.entries(profile=profile, affine=True, verified="spectrum")
+assert len(rows) == 78
+key = "Z2xZ2_10_2"
+geometry = catalog.geometry(key, profile=profile)
+params = catalog.standard_embedding(key, profile=profile)
+print(geometry.embedding_profile()["wilson_orders"])
+early = geometry.gauge_algebra(**params)
+if early["status"] == "verified":
+    print(early["gauge_factors"], early["u1_count"])
+    result = geometry.build_model(**params).compute()
+    assert result.summary()["massless_count"] == 184
+```
+
+Other profiles are `susy_spin32` and `non_susy_so16xso16`. A spatial ID
+includes the lattice and the translation variant. The profile selects the
+spin lift and the standard embedding. All three profiles were checked for
+each ID using the **standard input**. Of the 414 comparisons, 413 use the
+original C++ inputs. The non-SUSY `Z2xZ2_2_3` comparison uses a
+[reconstructed centralizer table](https://github.com/AlphaMegaladon/Orbifolder/blob/v0.3.0/tests/ground_truth/CATALOG.md).
+Inspect `row["coverage"][profile]` for source hashes, comparison type and
+`wilson_metadata_matches`. Four IDs have Wilson orders or aliases that
+differ from the legacy tables. Always validate changed parameters.
+The catalog supplies the geometry and standard embedding. Preset-specific
+selection rules remain available through `Geometry.from_preset`.
+
+The gauge preflight validates the embedding first. It returns all simple
+factors with repetitions, plus the abelian rank. For an exact target compare
+sorted lists. A verified mismatch can skip the full spectrum. Only the full
+calculation determines matter, tachyons and anomalies. An `unknown`
+decision gives no evidence for rejecting a candidate as a gauge mismatch.
+
 ## Batch scans and legacy catalogs
 
 The 0.2 scan API lets multiple candidates share one prepared geometry:
@@ -109,8 +147,11 @@ Later stages such as constructing supermultiplets have their own limits.
 the gauge lattice, modular invariance and Wilson phases. A `verified` result
 still requires a spectrum calculation to decide four-dimensional anomalies.
 
-The pure-rotation projector requires each Wilson relation vector to pair
-to an even integer with every shift and Wilson line. Unequal representatives
+For an affine generator with translation t the effective gauge shift is
+U = V + W(t). Supply the original V in `shifts`. The library adds W(t).
+Wilson relations must pair to even integers with all effective shifts and
+Wilson lines. The supported affine profile also checks powers and section
+corrections. See the [derivation and limitations](https://github.com/AlphaMegaladon/Orbifolder/blob/v0.3.0/docs/20_release_0_3_0.md). Unequal representatives
 can satisfy this condition. A phase outside this profile returns
 `unknown` with code `unsupported_wilson_phase`. Prefix masks only include
 completions supported by this projector. See the
@@ -156,7 +197,7 @@ Both `parse_legacy_models(text, geometry)` and `load_legacy_file(path, geometry)
 accept a `Geometry` or preset name. They load one or more complete `begin model`
 blocks. The selected geometry must match every model in a catalog. Embedded
 `SpaceGroup:` filenames are descriptive and never opened; CLI/program directives
-are never executed. Only `load_legacy_file` opens a file, in Python. The Rust
+are never executed. The Python catalog reads packaged resources. Only `load_legacy_file` reads caller-supplied paths. The Rust
 core has no filesystem I/O. Use UTF-8 by default or pass `encoding=...`.
 Legacy generalized-torsion, freely acting Wilson-line and preselected U(1)-basis
 sections raise `InputError` rather than silently changing the requested model.

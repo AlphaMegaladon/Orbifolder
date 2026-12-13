@@ -200,9 +200,16 @@ fn affine_generator_relations_freely_acting_and_integer_lifts() {
             }
         );
         assert_eq!(
-            embed(geometry, embedding(), TheorySpec::NonSusy).unwrap_err(),
-            ModelError::UnsupportedEmbedding
+            geometry
+                .check_embedding_geometry(TheorySpec::NonSusy)
+                .unwrap_err(),
+            ModelError::UnsupportedTheoryGeometry(TheorySpec::NonSusy)
         );
+        let mut susy = embedding();
+        susy.shifts[0] = GaugeVector::zero();
+        susy.shifts[2] = GaugeVector::zero();
+        let model = embed(geometry, susy, TheorySpec::Susy).unwrap();
+        assert_eq!(model.local_element(&g).unwrap().shift(), &model.shifts()[1]);
     }
 }
 

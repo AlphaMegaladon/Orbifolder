@@ -52,6 +52,13 @@ Removing upstream source files from Git does not remove these obligations or
 the scientific lineage of this implementation. Please cite both predecessor
 papers as well as this package when using it in research.
 
+The installed `catalog.json` contains exact spatial data, standard embedding
+inputs and summary values derived from the two upstream distributions.
+The [catalog provenance](./tests/ground_truth/CATALOG.md) identifies the
+one reconstructed centralizer presentation. Source hashes refer to the
+separately obtained archives. `catalog_coverage.json` records the release
+checks against these inputs.
+
 The additional numerical regression samples in `docs/evidence` and
 `tests/benchmark/audit_gauge_corpus.json` come from the C++ reference
 calculations and the companion Orbifolder RL experiments. They preserve

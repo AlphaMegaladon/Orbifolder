@@ -4,6 +4,7 @@ mod embedding;
 mod integer;
 mod prefix;
 mod space;
+pub(crate) use embedding::projection_generators;
 pub use embedding::{
     DiscreteTorsion, EmbeddingFailure, EmbeddingSpec, LocalElement, ModularCheck, OrbifoldGroup,
     TheorySpec, TorsionPolicy, embed, embedding_orders, invariant_supercharges, validate_embedding,
@@ -31,6 +32,9 @@ pub enum ModelError {
     NoFixedLocus,
     InvalidEmbeddingOrder,
     WilsonRelation,
+    UnsupportedAffineLift {
+        relation: usize,
+    },
     UnsupportedWilsonPhase {
         relation: usize,
         slot: usize,
@@ -56,6 +60,10 @@ impl From<MathError> for ModelError {
 impl std::fmt::Display for ModelError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::UnsupportedAffineLift { relation } => write!(
+                f,
+                "Affine relation {relation} is outside the supported split lift. Power and section corrections must be lattice vectors with even phase pairings"
+            ),
             Self::UnsupportedTheoryGeometry(TheorySpec::Susy) => {
                 f.write_str("SUSY requires a spin lift preserving at least one supercharge")
             }

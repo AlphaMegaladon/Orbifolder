@@ -20,7 +20,10 @@ maturin build --release --locked --out "$wheel_dir"
 python -m pip install --force-reinstall --no-deps "$wheel_dir"/*.whl
 python tests/run_installed_tests.py
 # Replay the portable physics cases with the installed wheel and frozen inputs.
-python tests/ground_truth/audit_affine.py --mode guard
+python tests/ground_truth/audit_affine.py --mode supported
+python tests/ground_truth/check_catalog_wilsons.py
 python tests/benchmark/check_wilson_phases.py
+python tests/benchmark/check_affine_masks.py
+python tests/ground_truth/verify_catalog.py
 mkdir -p dist
 cp -- "$wheel_dir"/*.whl dist/

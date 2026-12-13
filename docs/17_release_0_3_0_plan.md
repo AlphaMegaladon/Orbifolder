@@ -1,5 +1,7 @@
 # Arbeitsplan für Orbifolder v0.3.0
 
+**Aktualisierung vom 13. Dezember 2026.** Der [Bericht zu 0.3.0](20_release_0_3_0.md) enthält den erreichten Umfang und die verbleibenden Grenzen. Die folgende Darstellung dokumentiert den damaligen Stand.
+
 Stand 11.12.2026 auf Basis von v0.2.0. Das Ziel ist, eine katalogisierte Geometrie in Python auszuwählen, die zulässigen Eich-Shifts und Wilsonlinien zu bestimmen und daraus ein geprüftes 4D-Spektrum zu berechnen. Dafür braucht es korrekte Eicheinbettungen für Rototranslationen, geklärte Regeln für gekoppelte Wilsonlinien und einen aus Python zugänglichen Geometriekatalog. Ein schneller Eichalgebra-Vorfilter ist ein eigener Versuch mit offenem Ausgang. Die Referenzfälle können als erster Schritt bereits in v0.2.1 aufgenommen werden.
 
 **Fortschritt in 0.2.1.** Die [C++-Referenzen](evidence/affine_z2xz2_cpp_020.json)

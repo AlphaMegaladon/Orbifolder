@@ -1,6 +1,7 @@
 use super::{ModelError, integer::Smith};
 use crate::math_core::{DnClass, Matrix, Rational, RightWeight, TorusVector, Vector, dn_class};
 use num_bigint::BigInt;
+use num_integer::Integer;
 use num_traits::ToPrimitive;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
@@ -93,6 +94,8 @@ pub struct SpaceGroup {
     gram: Matrix,
     generators: [GeneratorSpec; 3],
     orders: [u32; 3],
+    powers: [TorusVector; 3],
+    commutators: Vec<TorusVector>,
     rotations: Vec<Matrix>,
     sections: Vec<TorusVector>,
     points: Vec<[u32; 3]>,
@@ -122,7 +125,8 @@ impl SpaceGroup {
             return Err(ModelError::ResourceLimit);
         }
         let identity = Matrix::identity(6)?;
-        for g in &generators {
+        let mut powers = std::array::from_fn(|_| TorusVector::zero());
+        for (i, g) in generators.iter().enumerate() {
             if g.rotation.rows() != 6
                 || g.rotation.cols() != 6
                 || !g.rotation.entries().iter().all(Rational::is_integer)
@@ -143,7 +147,9 @@ impl SpaceGroup {
             if r != identity || !integral(&t) {
                 return Err(ModelError::InvalidRelations);
             }
+            powers[i] = t;
         }
+        let mut commutators = Vec::new();
         for i in 0..3 {
             for j in i + 1..3 {
                 let a = &generators[i];
@@ -158,6 +164,7 @@ impl SpaceGroup {
                 if !integral(&commutator) {
                     return Err(ModelError::InvalidRelations);
                 }
+                commutators.push(commutator);
             }
         }
         let mut rotations = Vec::with_capacity(count);
@@ -195,6 +202,8 @@ impl SpaceGroup {
             gram,
             generators,
             orders,
+            powers,
+            commutators,
             rotations,
             sections,
             points,
@@ -212,6 +221,19 @@ impl SpaceGroup {
     }
     pub fn orders(&self) -> [u32; 3] {
         self.orders
+    }
+    pub fn has_generator_translation(&self) -> bool {
+        self.generators
+            .iter()
+            .any(|g| g.translation != TorusVector::zero())
+    }
+    /// Integral translations a_i^N_i, before applying the Wilson map.
+    pub fn power_translations(&self) -> &[TorusVector; 3] {
+        &self.powers
+    }
+    /// Integral translations [a_i,a_j], ordered (0,1), (0,2), (1,2).
+    pub fn commutator_translations(&self) -> &[TorusVector] {
+        &self.commutators
     }
     pub fn gram(&self) -> &Matrix {
         &self.gram
@@ -610,10 +632,42 @@ pub struct WilsonRelations {
     orders: [Option<BigInt>; 6],
     aliases: Vec<Vec<usize>>,
     relations: Vec<TorusVector>,
+    section_corrections: Vec<TorusVector>,
     quotient_coordinates: Matrix,
     quotient_basis: Matrix,
     quotient_orders: [Option<BigInt>; 6],
 }
+/// Compute Z^6 intersect span_Z(relations). For a common denominator D,
+/// U (D R) V = diag(d) implies d_i divides D (U x)_i. Thus the integral
+/// sublattice has basis U^-1 diag(d_i/gcd(d_i,D)). Reduce long lists in
+/// chunks since the general Smith certificate also constructs a right matrix.
+fn lift_quotient(relations: &[&TorusVector]) -> Result<Smith, ModelError> {
+    let denominator = relations
+        .iter()
+        .flat_map(|v| v.coordinates())
+        .fold(BigInt::from(1), |d, x| d.lcm(&x.denominator()));
+    let scale = Rational::from(denominator.clone());
+    let mut basis = Vec::new();
+    let mut chunks = relations.chunks(24);
+    while let Some(chunk) = chunks.next() {
+        basis.extend(chunk.iter().map(|v| v.scale(&scale)));
+        let smith = Smith::new(&columns(&basis)?)?;
+        let inverse = smith.left.inverse()?;
+        basis.clear();
+        for (j, d) in smith.diagonal.iter().take(smith.rank).enumerate() {
+            let step = Rational::from(if chunks.len() == 0 {
+                d / d.gcd(&denominator)
+            } else {
+                d.clone()
+            });
+            basis.push(TorusVector::new(std::array::from_fn(|i| {
+                inverse.get(i, j).unwrap() * &step
+            })));
+        }
+    }
+    Smith::new(&columns(&basis)?)
+}
+
 impl WilsonRelations {
     fn new(group: &SpaceGroup) -> Result<Self, ModelError> {
         let mut relations = Vec::new();
@@ -625,7 +679,37 @@ impl WilsonRelations {
                 })));
             }
         }
-        let smith = Smith::new(&columns(&relations)?)?;
+        // The image of translations in the abelianization kills [a_i,e_j]
+        // and [a_i,a_j]. The powers a_i^N_i instead couple U_i to W(P_i).
+        let mut corrections = BTreeSet::new();
+        if group.has_generator_translation() {
+            relations.extend_from_slice(group.commutator_translations());
+            for (f, section) in group.points.iter().zip(&group.sections) {
+                let mut correction = section.clone();
+                for (&k, g) in f.iter().zip(&group.generators) {
+                    if k != 0 {
+                        correction =
+                            correction.sub(&g.translation.scale(&Rational::from(i128::from(k))));
+                    }
+                }
+                if correction != TorusVector::zero() {
+                    corrections.insert(correction);
+                }
+            }
+        }
+        // The split lift additionally sends P_i and the section corrections
+        // to the gauge lattice. Include their integral consequences when
+        // reporting independent Wilson directions and modular prefactors.
+        let smith = if !group.has_generator_translation() {
+            Smith::new(&columns(&relations)?)?
+        } else {
+            let all = relations
+                .iter()
+                .chain(group.power_translations())
+                .chain(&corrections)
+                .collect::<Vec<_>>();
+            lift_quotient(&all)?
+        };
         let units = (0..6)
             .map(|i| TorusVector::from_integers(std::array::from_fn(|j| i128::from(i == j))))
             .collect::<Vec<_>>();
@@ -658,6 +742,7 @@ impl WilsonRelations {
             orders,
             aliases,
             relations,
+            section_corrections: corrections.into_iter().collect(),
             quotient_basis: smith.left.inverse()?,
             quotient_coordinates: smith.left,
             quotient_orders: std::array::from_fn(|index| {
@@ -673,6 +758,10 @@ impl WilsonRelations {
     }
     pub fn relations(&self) -> &[TorusVector] {
         &self.relations
+    }
+    /// Distinct nonzero s(f) - sum_i f_i t_i in the canonical section.
+    pub fn section_corrections(&self) -> &[TorusVector] {
+        &self.section_corrections
     }
     pub fn quotient_coordinates(&self) -> &Matrix {
         &self.quotient_coordinates
@@ -791,5 +880,41 @@ impl Geometry {
     }
     pub fn supercharges(&self) -> &[RightWeight] {
         &self.supercharges
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fractional_lift_relations_intersect_the_integral_translation_lattice() {
+        let axis = |j| TorusVector::from_integers(std::array::from_fn(|i| i128::from(i == j)));
+        // Two copies of the first column give e1+e2. Both columns leave
+        // e1 and e2 individually of order three. Split across chunks.
+        let a = axis(0).add(&axis(1)).scale(&Rational::new(1, 2).unwrap());
+        let b = axis(0).scale(&Rational::new(3, 2).unwrap());
+        let zero = TorusVector::zero();
+        let mut columns = vec![&zero; 48];
+        columns[0] = &a;
+        columns.push(&b);
+        let quotient = lift_quotient(&columns).unwrap();
+        for i in [0, 1] {
+            assert_eq!(
+                quotient.quotient_order(axis(i).coordinates()).unwrap(),
+                Some(3.into())
+            );
+        }
+        assert!(
+            quotient
+                .solve(axis(0).add(&axis(1)).coordinates())
+                .unwrap()
+                .is_some()
+        );
+        assert_eq!(
+            quotient.quotient_order(axis(2).coordinates()).unwrap(),
+            None
+        );
+        assert_eq!(lift_quotient(&[&zero]).unwrap().rank, 0);
     }
 }

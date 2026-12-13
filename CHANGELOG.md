@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.3.0
+
+### Geometry and physics
+
+- `orbifolder.catalog.entries`, `geometry` and `standard_embedding` expose
+  138 spatial IDs across 17 point groups and three theory/lattice profiles.
+  The bundled coverage applies to 414 standard embeddings. Of these, 413
+  match original C++ references. The non-SUSY `Z2xZ2_2_3` comparison uses
+  a separately identified reconstruction of a damaged archive table.
+- Rototranslations enter the local gauge shift, modular checks, projected
+  gauge roots and prefix masks. Continue supplying raw shifts. The engine
+  adds the Wilson contribution of each actual translation.
+- `embedding_profile()` now describes the effective basis, power translations,
+  section corrections, Wilson quotient and sufficient gauge-lattice periods.
+  The quotient includes the integral consequences of the supported affine
+  lift. On four IDs it differs from the archived Wilson metadata. Look for
+  `wilson_metadata_matches=False` in the per-profile coverage.
+- An unsupported separation of power or section terms reports
+  `unknown` with `unsupported_affine_lift`. A violated translation
+  relation reports `failed` with `wilson_relation`. The 0.2.1 theory,
+  torsion and phase checks continue to apply.
+
+### Scans and verification
+
+- `Geometry.gauge_algebra(**embedding)` validates an input and returns
+  the simple factor list and U(1) count before state enumeration. Repeated
+  factors are retained. The API makes no matter or anomaly decision.
+- Added ten affine C++ spectrum comparisons, five negative cases, exact
+  representative and period controls, and an installed-wheel replay of
+  direct and batch results for every standard embedding.
+- Keep caches versioned. Check each modified model separately. The catalog
+  comparison covers the factor multiset, U(1) count, massless and tachyonic
+  field counts and anomaly verdict. The [release report](docs/20_release_0_3_0.md)
+  explains the limits, including the legacy anomaly indicator.
+
 ## 0.2.1
 
 This patch tightens embedding validation before a spectrum is calculated.

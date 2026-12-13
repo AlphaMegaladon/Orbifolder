@@ -1,8 +1,10 @@
 use super::*;
 use orbifolder_core::geometry::{
-    PrefixError, PrefixMasker, PrefixSpec, embedding_orders, validate_embedding_for_theory,
+    EmbeddingFailure, PrefixError, PrefixMasker, PrefixSpec, embedding_orders,
+    validate_embedding_for_theory,
 };
 use orbifolder_core::math_core::{GaugeVector, Rational};
+use orbifolder_core::physics_engine::{GaugeAlgebraError, gauge_algebra};
 use orbifolder_data::Exact;
 use std::collections::HashMap;
 
@@ -381,6 +383,7 @@ pub(super) struct PyPreparedRequest {
 #[pymethods]
 impl PyGeometry {
     fn embedding_profile(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        use num_integer::Integer;
         let relations = self.geometry.wilson_relations();
         let support = match self.geometry.check_embedding_geometry(self.theory.into()) {
             Ok(()) => json!({"theory":self.theory,"status":"supported"}),
@@ -388,6 +391,28 @@ impl PyGeometry {
                 "error":orbifolder_data::scan_error(&execution::ComputeError::Model(error),"embedding")}),
         };
         let orders = embedding_orders(&self.geometry);
+        let space = self.geometry.space_group();
+        let translations = space.generators().each_ref().map(|g| &g.translation);
+        // Adding this many gauge lattice units to a raw slot changes every
+        // local shift by a multiple of 2*lcm(orders). This preserves the
+        // half-bilinear vacuum phase, even on a fractional section.
+        let period = orders.iter().fold(BigInt::from(2), |p, n| p.lcm(&(n * 2)));
+        let periods = (0..9)
+            .map(|i| {
+                if i < 3 {
+                    return Some(orbifolder_data::integer(&period));
+                }
+                relations.orders()[i - 3].as_ref()?;
+                let d = translations
+                    .iter()
+                    .copied()
+                    .chain(relations.section_corrections())
+                    .fold(BigInt::from(1), |d, t| {
+                        d.lcm(&t.coordinates()[i - 3].denominator())
+                    });
+                Some(orbifolder_data::integer(&(&period * d)))
+            })
+            .collect::<Vec<_>>();
         let twists = self
             .geometry
             .space_group()
@@ -413,6 +438,15 @@ impl PyGeometry {
             &json!({
                 "schema_version":1,"shift_orders":self.geometry.space_group().orders(),
                 "geometry_support":support,
+                "generator_translations":translations.map(orbifolder_data::vector),
+                "modular_shift_basis":"effective",
+                "gauge_lattice_periods":periods,
+                "affine_lift":{
+                    "power_translations":space.power_translations().each_ref().map(orbifolder_data::vector),
+                    "section_corrections":relations.section_corrections().iter().map(orbifolder_data::vector).collect::<Vec<_>>(),
+                    "relation_order":["wilson_relations","power_translations","section_corrections"],
+                    "require_lattice":true,"pair_with_effective_slots_modulus":2,"mutual_pairing_modulus":2
+                },
                 "wilson_orders":relations.orders().iter().map(|order| order.as_ref().map(orbifolder_data::integer)).collect::<Vec<_>>(),
                 "wilson_aliases":relations.aliases(),
                 "wilson_relations":relations.relations().iter().map(orbifolder_data::vector).collect::<Vec<_>>(),
@@ -476,6 +510,30 @@ impl PyGeometry {
             request: Arc::new(request),
         })
     }
+
+    fn preflight_model(
+        &self,
+        py: Python<'_>,
+        embedding: Option<&Bound<'_, PyDict>>,
+    ) -> PyResult<PyModel> {
+        let fields = embedding.ok_or_else(|| input_error("expected embedding"))?;
+        self.structured_model(py, python_value(py, fields.as_any(), 0)?)
+    }
+}
+
+fn embedding_failure_data(failure: EmbeddingFailure) -> Value {
+    let mut error =
+        orbifolder_data::scan_error(&execution::ComputeError::Model(failure.error), "embedding");
+    error["slots"] = json!(failure.slots);
+    if let Some(vector) = failure.scaled_vector {
+        error["scaled_vector"] = orbifolder_data::vector(&vector);
+    }
+    let status = if error["category"] == "physics_invalid" {
+        "failed"
+    } else {
+        "unknown"
+    };
+    json!({"status":status,"error":error})
 }
 
 #[pymethods]
@@ -521,16 +579,7 @@ impl PyGeometry {
         py: Python<'_>,
         embedding: Option<&Bound<'_, PyDict>>,
     ) -> PyResult<Py<PyAny>> {
-        let model = self.structured_model(
-            py,
-            python_value(
-                py,
-                embedding
-                    .ok_or_else(|| input_error("expected embedding"))?
-                    .as_any(),
-                0,
-            )?,
-        )?;
+        let model = self.preflight_model(py, embedding)?;
         let validated = py.detach(|| {
             validate_embedding_for_theory(
                 &self.geometry,
@@ -544,17 +593,38 @@ impl PyGeometry {
                 Ok(checks) => json!({"status":"verified","checks":checks.iter().map(|check| json!({
                 "indices":check.indices(),"prefactor":orbifolder_data::integer(check.prefactor()),
                 "value":orbifolder_data::rational(check.value())})).collect::<Vec<_>>()}),
-                Err(failure) => {
-                    let mut error = orbifolder_data::scan_error(
-                        &execution::ComputeError::Model(failure.error),
-                        "embedding",
-                    );
-                    error["slots"] = json!(failure.slots);
-                    if let Some(vector) = failure.scaled_vector {
-                        error["scaled_vector"] = orbifolder_data::vector(&vector);
-                    }
-                    json!({"status":if error["category"] == "physics_invalid" { "failed" } else { "unknown" },"error":error})
-                }
+                Err(failure) => embedding_failure_data(*failure),
+            },
+        )
+    }
+
+    #[pyo3(signature=(**embedding))]
+    fn gauge_algebra(
+        &self,
+        py: Python<'_>,
+        embedding: Option<&Bound<'_, PyDict>>,
+    ) -> PyResult<Py<PyAny>> {
+        let model = self.preflight_model(py, embedding)?;
+        let result = py.detach(|| {
+            gauge_algebra(
+                &self.geometry,
+                &model.request.embedding,
+                model.request.theory,
+            )
+        });
+        value_output(
+            py,
+            &match result {
+                Ok(system) => json!({
+                    "status": "verified",
+                    "gauge_factors": system.factors().iter().map(|f| f.algebra().to_string()).collect::<Vec<_>>(),
+                    "u1_count": 16 - system.rank(),
+                }),
+                Err(GaugeAlgebraError::Embedding(failure)) => embedding_failure_data(*failure),
+                Err(GaugeAlgebraError::Roots(error)) => json!({
+                    "status": "unknown",
+                    "error": orbifolder_data::scan_error(&execution::ComputeError::Physics(error), "gauge_algebra"),
+                }),
             },
         )
     }

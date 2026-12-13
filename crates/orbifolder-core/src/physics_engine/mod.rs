@@ -8,8 +8,9 @@ mod states;
 pub use oscillator::{Excitation, Mover, Oscillator, SectorModes, VacuumEnergy};
 pub use shell::{MassShell, ShellLattice, enumerate_shell};
 pub use spectrum::{
-    Field, GaugeBasis, Multiplet, Particle, Representation, Spectrum, SusyMultiplet,
-    TachyonicSpectrum, calculate_spectrum, representation_dimension, spectrum_in_basis,
+    Field, GaugeAlgebraError, GaugeBasis, Multiplet, Particle, Representation, Spectrum,
+    SusyMultiplet, TachyonicSpectrum, calculate_spectrum, gauge_algebra, representation_dimension,
+    spectrum_in_basis,
 };
 pub use states::{
     BraneStates, HalfState, ProjectedState, SectorKinematics, SectorStates, SolvedSectors,

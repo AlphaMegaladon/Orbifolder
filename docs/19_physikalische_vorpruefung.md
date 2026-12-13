@@ -1,5 +1,7 @@
 # Physikalische Vorprüfung im Orbifolder
 
+**Aktualisierung vom 13. Dezember 2026.** Der [Bericht zu 0.3.0](20_release_0_3_0.md) enthält den erreichten Umfang und die verbleibenden Grenzen. Die folgende Darstellung dokumentiert den damaligen Stand.
+
 Stand 12. Dezember 2026 für Version 0.2.1 nach dem [Audit von 0.2.0](18_radikaler_audit_2026-12-11.md).
 
 **Für Anwender.** Dieselbe Geometrie kann man mit verschiedenen Vertretern ihrer Fixorte beschreiben. Die Wahl des Vertreters darf keine Teilchen verschwinden lassen. In einem Z₄-Beispiel lieferte 0.2.0 für dieselbe Eingabe je nach Darstellung 336 oder 416 masselose Felder. Beide Ergebnisse bestanden die Anomalieprüfung. Der neue Kern erkennt den Phasenkonflikt vor der Berechnung. Er gibt für diesen Fall keine der beiden Zahlen als Vorhersage aus.

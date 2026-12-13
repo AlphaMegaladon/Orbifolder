@@ -82,6 +82,32 @@ exakter Rust-Ergebnisse mit gerundeten C++-Doubles.
 Der Rust-Integrationsadapter führt diese exakte Basisabbildung durch; siehe
 [Zustands-/Spektrumbericht](../../docs/06_states_and_spectrum_verification.md).
 
+## Geometriekatalog
+
+Die [C++-Herkunft](CATALOG.md) und der [Bericht zu 0.3.0](../../docs/20_release_0_3_0.md)
+beschreiben die 414 Standardeinbettungen und vier zusätzliche Wilson-Proben.
+Mit installiertem Wheel prüfen `python tests/ground_truth/verify_catalog.py`
+und `python tests/ground_truth/check_catalog_wilsons.py` die portablen Daten.
+
+## Affine Z₂×Z₂-Referenzen
+
+Mit einem frisch installierten Wheel aus dem aktuellen Checkout lässt sich das
+unterstützte affine Profil anhand der eingefrorenen C++-Daten prüfen.
+
+```bash
+python tests/ground_truth/audit_affine.py --mode supported
+```
+
+Der Lauf prüft zehn Spektren und fünf abgelehnte Einbettungen auf den
+Geometrien (1,2) und (10,2). Er vergleicht lokale Shifts, Multiplizitäten und
+Projektionsphasen. Hinzu kommen exakte Gegenrechnungen für die affinen
+Raumgruppenprodukte, die Kongruenzen der effektiven Shifts und die
+Übereinstimmung von Einzelprüfung, Präfixmaske und Batchfehlern. Eine
+zusätzliche positive Gegenprobe ändert einen Wilsonvektor und den zugehörigen
+rohen Shift so, dass die effektive Einbettung dieselben 424 masselosen Felder
+und Projektionsphasen liefert. Der Lauf liest die gespeicherten
+[affinen Referenzen](../../docs/evidence/affine_z2xz2_cpp_020.json).
+
 ## Gemessene Referenzen
 
 | Fixture | Sektoren | Felder | Rechte Tachyonkandidaten | Projizierte Tachyonfelder | Erlaubte kubische Sample-Kopplungen |

@@ -1,0 +1,3182 @@
+{
+  "catalog_sha256": "a9f2cb8ae3d0d50f9eba958804683dc5620c1d10fba3cdfc40ce8c8b85c921be",
+  "engine_version": "0.3.0",
+  "entries": {
+    "Z12-II_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z12-I_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z12-I_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_10_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_10_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_11_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_12_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_12_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_1_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_1_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_1_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_2_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_2_3": {
+      "non_susy_so16xso16": {
+        "comparison": "reconstructed",
+        "embedding": "verified",
+        "geometry": "verified",
+        "reconstructed_oracle_sha256": "f28079df8d8d0775d45d55534f575c5791834083251b01ad39094a64a2ef2f8c",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_2_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_2_5": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_2_6": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_3_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_3_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_3_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_3_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_4_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_4_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_5_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_5_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_5_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_5_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_5_5": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_6_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_6_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_6_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_7_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_7_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_8_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_9_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_9_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ2_9_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_10_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_10_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_1_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_1_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_1_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_1_5": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_1_6": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_2_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_2_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_2_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      }
+    },
+    "Z2xZ4_2_5": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_2_6": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_3_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_3_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_3_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_3_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_3_5": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_3_6": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_4_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_4_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_4_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_4_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_4_5": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_5_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_5_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_6_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_6_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_6_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_6_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_6_5": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_7_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_7_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_7_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_8_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_8_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_8_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_9_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_9_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ4_9_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ6-II_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ6-II_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ6-II_3_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ6-II_4_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ6-I_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ6-I_1_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ6-I_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z2xZ6-I_2_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_1_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_1_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_1_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_2_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_2_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_2_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      }
+    },
+    "Z3xZ3_3_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_3_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_3_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_4_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_4_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_4_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ3_5_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ6_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ6_1_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ6_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z3xZ6_2_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4_3_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_1_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_1_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_1_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      }
+    },
+    "Z4xZ4_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_2_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_2_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_2_4": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_3_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_3_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_4_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_4_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": false
+      }
+    },
+    "Z4xZ4_4_3": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_5_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z4xZ4_5_2": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z6-II_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z6-II_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z6-II_3_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z6-II_4_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z6-I_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z6-I_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z6xZ6_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z7_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z8-II_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z8-II_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z8-I_1_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z8-I_2_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    },
+    "Z8-I_3_1": {
+      "non_susy_so16xso16": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_e8xe8": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      },
+      "susy_spin32": {
+        "comparison": "original",
+        "embedding": "verified",
+        "geometry": "verified",
+        "spectrum": "verified",
+        "wilson_metadata_matches": true
+      }
+    }
+  },
+  "schema_version": 1
+}

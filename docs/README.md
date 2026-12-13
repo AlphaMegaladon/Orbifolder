@@ -2,7 +2,9 @@
 
 Für den aktuellen Stand sind folgende Dokumente relevant.
 
-- Der [Changelog](../CHANGELOG.md) fasst die Kompatibilitätsänderungen in 0.2.1 zusammen.
+- Der [Abnahmebericht zu 0.3.0](20_release_0_3_0.md) erklärt Katalog, affine
+  Wilsonlinien und Eichalgebra-Vorprüfung samt Messungen und Einschränkungen.
+- Der [Changelog](../CHANGELOG.md) fasst die Kompatibilitätsänderungen zusammen.
 - Die [physikalische Vorprüfung](19_physikalische_vorpruefung.md) erklärt die
   Änderungen seit dem Audit, die Fehlercodes und die Auswirkungen auf alte Suchläufe.
 - Der [Audit vom 11. Dezember 2026](18_radikaler_audit_2026-12-11.md) dokumentiert

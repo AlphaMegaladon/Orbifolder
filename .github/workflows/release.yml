@@ -108,6 +108,11 @@ jobs:
           python -m pip wheel --no-deps --wheel-dir rebuilt dist/*.tar.gz
           python -m pip install rebuilt/*.whl pytest jsonschema
           python tests/run_installed_tests.py
+          python tests/ground_truth/audit_affine.py --mode supported
+          python tests/ground_truth/check_catalog_wilsons.py
+          python tests/benchmark/check_wilson_phases.py
+          python tests/benchmark/check_affine_masks.py
+          python tests/ground_truth/verify_catalog.py
       - uses: actions/upload-artifact@v7
         with:
           name: sdist

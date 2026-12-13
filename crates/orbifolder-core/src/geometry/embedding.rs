@@ -72,12 +72,7 @@ impl DiscreteTorsion {
         let mut relations = Vec::new();
         for i in 0..3 {
             let g = &group.generators()[i];
-            let mut rotation = Matrix::identity(6)?;
-            let mut translation = TorusVector::zero();
-            for _ in 0..g.order {
-                translation = translation.add(&rotation.apply_vector(&g.translation)?);
-                rotation = rotation.multiply(&g.rotation)?;
-            }
+            let translation = &group.power_translations()[i];
             let mut relation = vec![Rational::ZERO; 9];
             relation[i] = Rational::from(i128::from(g.order));
             for j in 0..6 {
@@ -92,16 +87,11 @@ impl DiscreteTorsion {
                 }
                 relations.push(relation);
             }
-            for j in i + 1..3 {
-                let h = &group.generators()[j];
-                let commutator = g
-                    .translation
-                    .add(&g.rotation.apply_vector(&h.translation)?)
-                    .sub(&h.translation.add(&h.rotation.apply_vector(&g.translation)?));
-                let mut relation = vec![Rational::ZERO; 3];
-                relation.extend(commutator.coordinates().iter().cloned());
-                relations.push(relation);
-            }
+        }
+        for commutator in group.commutator_translations() {
+            let mut relation = vec![Rational::ZERO; 3];
+            relation.extend(commutator.coordinates().iter().cloned());
+            relations.push(relation);
         }
         for relation in relations {
             for j in 0..9 {
@@ -269,6 +259,36 @@ impl OrbifoldGroup {
     pub fn local_element(&self, g: &SpaceGroupElement) -> Result<LocalElement, ModelError> {
         local(self.geometry.space_group(), &self.spec, g)
     }
+    pub(crate) fn projection_generators(&self) -> Result<Vec<LocalElement>, ModelError> {
+        projection_generators(self.geometry.space_group(), &self.spec)
+    }
+}
+
+/// Local lifts in the order used by the projector's gamma phases.
+pub(crate) fn projection_generators(
+    group: &SpaceGroup,
+    spec: &EmbeddingSpec,
+) -> Result<Vec<LocalElement>, ModelError> {
+    let mut generators = Vec::with_capacity(9);
+    for (i, generator) in group.generators().iter().enumerate() {
+        if generator.order > 1 {
+            let mut factors = [0; 3];
+            factors[i] = 1;
+            let element = group.element(ElementSpec {
+                factors,
+                translation: generator.translation.clone(),
+            })?;
+            generators.push(local(group, spec, &element)?);
+        }
+    }
+    for i in 0..6 {
+        let element = group.element(ElementSpec {
+            factors: [0; 3],
+            translation: TorusVector::from_integers(std::array::from_fn(|j| i128::from(i == j))),
+        })?;
+        generators.push(local(group, spec, &element)?);
+    }
+    Ok(generators)
 }
 
 fn wilson(vector: &TorusVector, lines: &[GaugeVector; 6]) -> GaugeVector {
@@ -296,7 +316,7 @@ fn local(
     })
 }
 
-/// Orders for the three shifts and six Wilson lines in the pure-rotation profile.
+/// Orders for the three effective generator shifts and six Wilson lines.
 pub fn embedding_orders(geometry: &Geometry) -> [BigInt; 9] {
     let orders = geometry.space_group().orders();
     std::array::from_fn(|index| {
@@ -314,7 +334,6 @@ impl Geometry {
     /// Check only the geometry and spin lift. The gauge embedding and
     /// discrete torsion still need validation for each model.
     pub fn check_embedding_geometry(&self, theory: TheorySpec) -> Result<(), ModelError> {
-        self.check_rotation_profile()?;
         let group = self.space_group();
         let compatible = match theory {
             TheorySpec::Susy => !self.supercharges().is_empty(),
@@ -323,6 +342,7 @@ impl Geometry {
                 // the Witten involution. An arbitrary SUSY-breaking twist won't do.
                 let first = &group.generators()[0];
                 first.order == 2
+                    && first.translation == TorusVector::zero()
                     && &first.rotation == group.rotation([0; 3])?
                     && so8_class(&first.twist) == Some(DnClass::Vector)
             }
@@ -333,16 +353,14 @@ impl Geometry {
         Ok(())
     }
 
-    fn check_rotation_profile(&self) -> Result<(), ModelError> {
-        if self
-            .space_group()
-            .generators()
+    /// Includes the separate power and section conditions of the supported
+    /// affine lift. Their integral consequences enter the Wilson quotient.
+    pub(super) fn phase_relations(&self) -> impl Iterator<Item = &TorusVector> {
+        self.wilson_relations()
+            .relations()
             .iter()
-            .any(|g| g.translation != TorusVector::zero())
-        {
-            return Err(ModelError::UnsupportedEmbedding);
-        }
-        Ok(())
+            .chain(self.space_group().power_translations())
+            .chain(self.wilson_relations().section_corrections())
     }
 }
 
@@ -354,9 +372,8 @@ pub(super) fn embedding_support(
     if spec.lattice == GaugeLattice::D8xD8 {
         return Err(ModelError::UnsupportedGaugeLattice);
     }
-    match theory {
-        Some(theory) => geometry.check_embedding_geometry(theory)?,
-        None => geometry.check_rotation_profile()?,
+    if let Some(theory) = theory {
+        geometry.check_embedding_geometry(theory)?;
     }
     spec.torsion.validate(geometry.space_group())?;
     // In section coordinates all exponents are integral. Integer
@@ -422,41 +439,81 @@ fn validate(
     embedding_support(geometry, spec, theory).map_err(|error| failed(error, Vec::new(), None))?;
     let group = geometry.space_group();
     let orders = embedding_orders(geometry);
-    for (i, order) in orders[..3].iter().enumerate() {
-        let scaled = spec.shifts[i].scale(&Rational::from(order.clone()));
-        if !spec.lattice.contains(&scaled) {
-            return Err(failed(
-                ModelError::InvalidEmbeddingOrder,
-                vec![i],
-                Some(scaled),
-            ));
-        }
-    }
     let relations = geometry.wilson_relations();
-    for (i, order) in orders[3..].iter().enumerate() {
-        if relations.orders()[i].is_none() && spec.wilson_lines[i] != GaugeVector::zero() {
-            return Err(failed(
-                ModelError::UnsupportedEmbedding,
-                vec![i + 3],
-                Some(spec.wilson_lines[i].clone()),
-            ));
+    let effective = std::array::from_fn::<_, 3, _>(|i| {
+        let t = &group.generators()[i].translation;
+        if t == &TorusVector::zero() {
+            spec.shifts[i].clone()
+        } else {
+            spec.shifts[i].add(&wilson(t, &spec.wilson_lines))
         }
-        let scaled = spec.wilson_lines[i].scale(&Rational::from(order.clone()));
+    });
+    let slots_for = |relation: &TorusVector| {
+        relation
+            .coordinates()
+            .iter()
+            .enumerate()
+            .filter_map(|(j, c)| (!c.is_zero()).then_some(j + 3))
+            .collect::<Vec<_>>()
+    };
+    // Check the actual power relation before imposing the stronger split
+    // lift. A legal nonsplit lift has unknown support.
+    for (i, order) in orders[..3].iter().enumerate() {
+        let mut scaled = effective[i].scale(&Rational::from(order.clone()));
+        let power = &group.power_translations()[i];
+        if power != &TorusVector::zero() {
+            scaled = scaled.sub(&wilson(power, &spec.wilson_lines));
+        }
         if !spec.lattice.contains(&scaled) {
+            let mut slots = vec![i];
+            slots.extend(slots_for(
+                &group.generators()[i]
+                    .translation
+                    .scale(&Rational::from(order.clone()))
+                    .sub(power),
+            ));
             return Err(failed(
                 ModelError::InvalidEmbeddingOrder,
-                vec![i + 3],
+                slots,
                 Some(scaled),
             ));
         }
     }
-    let vectors = spec
-        .shifts
+    let check_wilson_orders = || {
+        for (i, order) in orders[3..].iter().enumerate() {
+            if relations.orders()[i].is_none() && spec.wilson_lines[i] != GaugeVector::zero() {
+                return Some(failed(
+                    ModelError::UnsupportedEmbedding,
+                    vec![i + 3],
+                    Some(spec.wilson_lines[i].clone()),
+                ));
+            }
+            let scaled = spec.wilson_lines[i].scale(&Rational::from(order.clone()));
+            if !spec.lattice.contains(&scaled) {
+                return Some(failed(
+                    ModelError::InvalidEmbeddingOrder,
+                    vec![i + 3],
+                    Some(scaled),
+                ));
+            }
+        }
+        None
+    };
+    // A reduced affine order can itself come from the lift conditions.
+    // Report those witnesses first. Keep rotation-only diagnostics stable.
+    let affine = group.has_generator_translation();
+    if !affine {
+        if let Some(error) = check_wilson_orders() {
+            return Err(error);
+        }
+    }
+    let vectors = effective
         .iter()
         .chain(&spec.wilson_lines)
         .collect::<Vec<_>>();
     let mut phase_failure = None;
-    for (index, relation) in relations.relations().iter().enumerate() {
+    let mut fractional = Vec::<(&TorusVector, GaugeVector)>::new();
+    for (index, relation) in geometry.phase_relations().enumerate() {
         if relation.coordinates().iter().all(Rational::is_zero) {
             continue;
         }
@@ -464,30 +521,22 @@ fn validate(
         if combined.coordinates().iter().all(Rational::is_zero) {
             continue;
         }
-        let affected_slots = || {
-            relation
-                .coordinates()
-                .iter()
-                .enumerate()
-                .filter_map(|(index, coefficient)| (!coefficient.is_zero()).then_some(index + 3))
-                .collect::<Vec<_>>()
-        };
         if !spec.lattice.contains(&combined) {
-            return Err(failed(
-                ModelError::WilsonRelation,
-                affected_slots(),
-                Some(combined),
-            ));
+            let error = if index < relations.relations().len() {
+                ModelError::WilsonRelation
+            } else {
+                ModelError::UnsupportedAffineLift { relation: index }
+            };
+            return Err(failed(error, slots_for(relation), Some(combined)));
         }
-        // The half bilinear in the vacuum phase must be well defined
-        // modulo one on each (R_i - I)e_j relation. Testing on generators
-        // suffices by bilinearity. Defer this support error until all hard
-        // lattice and modular failures have been ruled out.
+        // Every local shift is an integral combination of these nine rows
+        // plus one section correction. Integral corrections are covered by
+        // the W_j tests. Two fractional corrections also need a mutual test.
         if phase_failure.is_none() {
             for (slot, row) in vectors.iter().enumerate() {
                 let value = combined.dot(row);
                 if !value.is_even_integer() {
-                    let mut slots = affected_slots();
+                    let mut slots = slots_for(relation);
                     if !slots.contains(&slot) {
                         slots.push(slot);
                     }
@@ -498,11 +547,33 @@ fn validate(
                             value,
                         },
                         slots,
-                        Some(combined),
+                        Some(combined.clone()),
                     ));
                     break;
                 }
             }
+            if !relation.coordinates().iter().all(Rational::is_integer) {
+                for (other, prior) in &fractional {
+                    if !combined.dot(prior).is_even_integer() {
+                        let mut slots = slots_for(relation);
+                        slots.extend(slots_for(other));
+                        slots.sort_unstable();
+                        slots.dedup();
+                        phase_failure = Some(failed(
+                            ModelError::UnsupportedAffineLift { relation: index },
+                            slots,
+                            Some(combined.clone()),
+                        ));
+                        break;
+                    }
+                }
+                fractional.push((relation, combined));
+            }
+        }
+    }
+    if affine {
+        if let Some(error) = check_wilson_orders() {
+            return Err(error);
         }
     }
     let mut twists = group

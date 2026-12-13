@@ -3,8 +3,9 @@ import argparse
 from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
-from itertools import product
+from itertools import combinations, combinations_with_replacement, product
 import json
+from math import gcd
 from pathlib import Path
 import re
 import subprocess
@@ -315,6 +316,113 @@ def verify_scratch_snapshot(result, row):
         ), witness
 
 
+def vector_add(left, right):
+    return [a + b for a, b in zip(left, right, strict=True)]
+
+
+def vector_subtract(left, right):
+    return [a - b for a, b in zip(left, right, strict=True)]
+
+
+def rotate(matrix, vector):
+    return [dot(row, vector) for row in matrix]
+
+
+def translation_relations(generators):
+    """Derive the rotation and commutator columns in the torus basis."""
+    units = [[int(i == j) for i in range(6)] for j in range(6)]
+    rotations = [
+        vector_subtract(rotate(generator["rotation"], unit), unit)
+        for generator in generators for unit in units
+    ]
+    commutators = []
+    for left, right in combinations(generators, 2):
+        a = list(map(exact, left["translation"]))
+        b = list(map(exact, right["translation"]))
+        commutators.append(vector_subtract(
+            vector_add(a, rotate(left["rotation"], b)),
+            vector_add(b, rotate(right["rotation"], a)),
+        ))
+    return rotations + commutators
+
+
+def contains_gauge_lattice(vector, lattice):
+    width = 8 if lattice == "E8xE8" else 16
+    for offset in range(0, 16, width):
+        block = vector[offset:offset + width]
+        coset = block[0] % 1
+        if coset not in (0, Fraction(1, 2)) or any(x % 1 != coset for x in block):
+            return False
+        if sum(block) % 2:
+            return False
+    return True
+
+
+def effective_modular_checks(generators, data, wilson_orders, *, effective=True):
+    shifts = [list(map(exact, row)) for row in data["shifts"]]
+    lines = [list(map(exact, row)) for row in data["wilson_lines"]]
+    twists = [list(map(exact, generator["twist"])) for generator in generators] + [[0] * 4] * 6
+    if effective:
+        shifts = [
+            vector_add(shift, weighted_sum(map(exact, generator["translation"]), lines, 16))
+            for shift, generator in zip(shifts, generators, strict=True)
+        ]
+    rows = shifts + lines
+    orders = [generator["order"] for generator in generators] + wilson_orders
+    return [
+        ((i, j), gcd(orders[i], orders[j]),
+         gcd(orders[i], orders[j]) * (dot(rows[i], rows[j]) - dot(twists[i], twists[j])))
+        for i, j in combinations_with_replacement(range(9), 2)
+    ]
+
+
+def check_section_products(generators, data):
+    """Check all actual section products for lattice and vacuum-phase defects."""
+    shifts = [list(map(exact, row)) for row in data["shifts"]]
+    lines = [list(map(exact, row)) for row in data["wilson_lines"]]
+    twists = [list(map(exact, generator["twist"])) for generator in generators]
+    orders = [generator["order"] for generator in generators]
+
+    def local(factors, translation):
+        return (
+            vector_add(weighted_sum(factors, shifts, 16), weighted_sum(translation, lines, 16)),
+            weighted_sum(factors, twists, 4),
+        )
+
+    sections = {}
+    for factors in product(*(range(order) for order in orders)):
+        translation = [0] * 6
+        for exponent, generator in reversed(tuple(zip(factors, generators, strict=True))):
+            for _ in range(exponent):
+                translation = vector_add(
+                    list(map(exact, generator["translation"])),
+                    rotate(generator["rotation"], translation),
+                )
+        sections[factors] = translation
+    images = {factors: local(factors, translation) for factors, translation in sections.items()}
+    for relation in translation_relations(generators):
+        image = weighted_sum(relation, lines, 16)
+        assert contains_gauge_lattice(image, data["lattice"])
+        assert all(dot(image, v) % 2 == 0 for v, _ in images.values())
+        assert all(dot(image, line) % 2 == 0 for line in lines)
+    for (factors, translation), (other_factors, other_translation) in product(sections.items(), repeat=2):
+        rotated = other_translation
+        for exponent, generator in zip(factors, generators, strict=True):
+            for _ in range(exponent):
+                rotated = rotate(generator["rotation"], rotated)
+        combined = tuple(
+            (a + b) % order for a, b, order in zip(factors, other_factors, orders, strict=True)
+        )
+        product_image = local(combined, vector_add(translation, rotated))
+        (v_a, t_a), (v_b, t_b) = images[factors], images[other_factors]
+        shift_defect = vector_subtract(product_image[0], vector_add(v_a, v_b))
+        twist_defect = vector_subtract(product_image[1], vector_add(t_a, t_b))
+        assert contains_gauge_lattice(shift_defect, data["lattice"])
+        assert all(value.denominator == 1 for value in twist_defect) and sum(twist_defect) % 2 == 0
+        assert all((dot(shift_defect, v) - dot(twist_defect, t)) % 2 == 0 for v, t in images.values())
+        assert all(dot(shift_defect, line) % 2 == 0 for line in lines)
+
+
 def affine_relations(geometry, data):
     """Test the affine power and commutator in these two Z2 x Z2 examples."""
     identity = [[int(i == j) for j in range(6)] for i in range(6)]
@@ -337,18 +445,10 @@ def affine_relations(geometry, data):
     power_difference = [2 * (v + w) - w2 for v, w, w2 in zip(va, wa, w_square, strict=True)]
     commutator_shift = weighted_sum(commutator, wilsons, 16)
 
-    def contains_gauge_lattice(vector):
-        width = 8 if data["lattice"] == "E8xE8" else 16
-        for offset in range(0, 16, width):
-            block = vector[offset:offset + width]
-            coset = block[0] % 1
-            if coset not in (0, Fraction(1, 2)) or any(x % 1 != coset for x in block):
-                return False
-            if sum(block) % 2:
-                return False
-        return True
-
-    return contains_gauge_lattice(power_difference), contains_gauge_lattice(commutator_shift)
+    return tuple(
+        contains_gauge_lattice(vector, data["lattice"])
+        for vector in (power_difference, commutator_shift)
+    )
 
 
 def check_affine_guard(geo, model):
@@ -371,10 +471,149 @@ def check_affine_guard(geo, model):
     assert row["error"]["provenance"]["is_tachyon_free"] is None
 
 
+def check_reference_spectrum(result, row):
+    summary = result.summary()
+    expected = row["spectrum"]
+    summary["gauge_factors"].sort()
+    for key in ("massless_count", "tachyon_count", "gauge_factors", "u1_count"):
+        assert summary[key] == expected[key], (row["geometry_id"], key, summary[key], expected[key])
+    assert summary["is_anomaly_free"] is True
+    verify_scratch_snapshot(result, row)
+
+
+def check_affine_profile(geo, catalog):
+    generators = catalog["data"]["generators"]
+    relations = translation_relations(generators)
+    profile = geo.embedding_profile()
+    assert profile["geometry_support"]["status"] == "supported", profile["geometry_support"]
+    assert profile["modular_shift_basis"] == "effective"
+    assert profile["wilson_orders"] == catalog["legacy_wilson_orders"]
+    assert profile["wilson_aliases"] == catalog["legacy_wilson_aliases"]
+    assert [list(map(exact, row)) for row in profile["generator_translations"]] == [
+        list(map(exact, gen["translation"])) for gen in generators
+    ]
+    assert [list(map(exact, row)) for row in profile["wilson_relations"]] == relations
+    return relations
+
+
+def check_modular_report(geo, data, catalog):
+    expected = effective_modular_checks(
+        catalog["data"]["generators"], data, catalog["legacy_wilson_orders"],
+    )
+    assert len(expected) == 45 and all(value % 2 == 0 for _, _, value in expected)
+    verdict = geo.validate_embedding(**data)
+    assert verdict["status"] == "verified", verdict
+    returned = [(tuple(row["indices"]), row["prefactor"], exact(row["value"]))
+                for row in verdict["checks"]]
+    assert returned == expected
+
+
+def check_terminal(geo, data, generators, expected):
+    slot = next(j for g in generators for j, t in enumerate(g["translation"]) if exact(t))
+    values = list(map(exact, data["wilson_lines"][slot]))
+    mask = geo.prepare_prefix_mask(
+        embedding=data, slots=[3 + slot], alphabet=sorted(set(values)),
+        coordinate_domains=[[value] for value in values],
+    )
+    assert mask.is_feasible(values) == expected
+
+
+def check_equivalent_effective_shift(geo, model, catalog):
+    """Keep U_a fixed while changing V_a and the order-one W2 by a root."""
+    data = model.to_data()
+    generators = catalog["data"]["generators"]
+    orders = catalog["legacy_wilson_orders"]
+    lift = [0] * 8 + [1, -1] + [0] * 6
+    assert list(map(exact, generators[0]["translation"])) == [0, Fraction(1, 2), 0, 0, 0, 0]
+    assert orders[1] == 1 and contains_gauge_lattice(lift, data["lattice"])
+    data["shifts"][0] = [exact(v) - Fraction(d, 2) for v, d in zip(data["shifts"][0], lift, strict=True)]
+    data["wilson_lines"][1] = lift
+    raw = effective_modular_checks(generators, data, orders, effective=False)
+    assert {pair: value for pair, _, value in raw if value % 2} == {(0, 0): 1, (0, 4): -1}
+    check_modular_report(geo, data, catalog)
+    check_section_products(generators, data)
+
+    template = {**data, "wilson_lines": [[0] * 16 for _ in range(6)]}
+    mask = geo.prepare_prefix_mask(
+        embedding=template, slots=[4], alphabet=[0, 1, 2], basis=[lift] + [[0] * 16] * 15,
+        coordinate_domains=[[0, 1, 2]] + [[0]] * 15,
+    )
+    assert mask.mask([]) == [False, True, False]
+    for n in (0, 1, 2):
+        trial = {**template, "wilson_lines": [line.copy() for line in template["wilson_lines"]]}
+        trial["wilson_lines"][1] = [n * value for value in lift]
+        assert mask.is_feasible([n] + [0] * 15) == (n == 1)
+        assert (geo.validate_embedding(**trial)["status"] == "verified") == (n == 1)
+
+    original = model.compute()
+    alternate = geo.build_model(**{
+        key: data[key] for key in ("label", "lattice", "shifts", "wilson_lines")
+    }).compute()
+    assert alternate.massless_count == original.massless_count == 424
+    assert alternate.compact_spectrum().to_data() == original.compact_spectrum().to_data()
+    standard, lifted = original.to_data(), alternate.to_data()
+    assert standard["sectors"] == lifted["sectors"]
+    before = standard["orbifold_group"]
+    after = lifted["orbifold_group"]
+    assert before["centralizers"] != after["centralizers"]
+    for old_group, new_group in zip(
+        [before["elements"]] + before["centralizers"],
+        [after["elements"]] + after["centralizers"], strict=True,
+    ):
+        for old, new in zip(old_group, new_group, strict=True):
+            factors, translation = element_key(old["element"])
+            assert (factors, translation) == element_key(new["element"])
+            expected = [(translation[1] - Fraction(factors[0], 2)) * v for v in lift]
+            assert vector_subtract(list(map(exact, new["shift"])), list(map(exact, old["shift"]))) == expected
+    print("order-one affine lift keeps the 424 fields and all projected states with adjusted raw shift", flush=True)
+
+
+def verify_supported(evidence, orbifolder):
+    executor = orbifolder.Executor(threads=1)
+    for group in ("models", "negative_models"):
+        for name, row in evidence[group].items():
+            assert sha256(row["model"].encode()).hexdigest() == row["model_sha256"]
+            catalog = evidence["geometry"][row["geometry_key"]]
+            generators = catalog["data"]["generators"]
+            geo = orbifolder.Geometry.from_data(catalog["data"], theory_name=row["variant"])
+            relations = check_affine_profile(geo, catalog)
+            model, = orbifolder.parse_legacy_models(row["model"], geo)
+            data = model.to_data()
+            lines = [list(map(exact, line)) for line in data["wilson_lines"]]
+            invalid = []
+            for relation in relations:
+                gauge_image = weighted_sum(relation, lines, 16)
+                if not contains_gauge_lattice(gauge_image, data["lattice"]):
+                    invalid.append(([3 + i for i, x in enumerate(relation) if x], gauge_image))
+
+            accepted = group == "models"
+            assert bool(invalid) != accepted
+            check_terminal(geo, data, generators, accepted)
+            if accepted:
+                check_modular_report(geo, data, catalog)
+                check_section_products(generators, data)
+                check_reference_spectrum(model.compute(), row)
+                if name == "Z2xZ2_1_2_susy_E8xE8_zero":
+                    check_equivalent_effective_shift(geo, model, catalog)
+                print(name, "reference spectrum summary and affine phases match", flush=True)
+            else:
+                verdict = geo.validate_embedding(**data)
+                assert verdict["status"] == "failed", verdict
+                assert verdict["error"]["code"] == "wilson_relation", verdict
+                assert (verdict["error"]["slots"], list(map(exact, verdict["error"]["scaled_vector"]))) in invalid
+                batch, = executor.compute_summaries([model], options=orbifolder.ComputeOptions())
+                assert batch["status"] == "error" and batch["summary"] is None, batch
+                assert batch["error"]["code"] == "wilson_relation" and batch["error"]["stage"] == "embedding", batch
+                print(name, "affine Wilson relation rejected before spectrum", flush=True)
+
+
 def verify_rust(path, mode):
     import orbifolder
 
     evidence = json.loads(path.read_bytes())
+    if mode == "supported":
+        verify_supported(evidence, orbifolder)
+        return
     for name, row in evidence["models"].items():
         assert sha256(row["model"].encode()).hexdigest() == row["model_sha256"]
         catalog = evidence["geometry"][row["geometry_key"]]
@@ -397,14 +636,7 @@ def verify_rust(path, mode):
                 assert status["error"]["message"] == "Physics(Math(NonIntegral))", status
                 print(name, "guard-only model fails when assembling representations", flush=True)
                 continue
-            result = model.compute()
-            summary = result.summary()
-            expected = row["spectrum"]
-            summary["gauge_factors"].sort()
-            for key in ("massless_count", "tachyon_count", "gauge_factors", "u1_count"):
-                assert summary[key] == expected[key], (name, key, summary[key], expected[key])
-            assert summary["is_anomaly_free"] is True
-            verify_scratch_snapshot(result, row)
+            check_reference_spectrum(model.compute(), row)
             print(name, "reference spectrum summary matches", flush=True)
         else:
             assert proof["status"] == "unknown" and proof["error"]["code"] == "unsupported_embedding"
@@ -446,8 +678,10 @@ def main():
     parser.add_argument("--evidence", type=Path, default=EVIDENCE)
     parser.add_argument("--build-root", type=Path, help="rerun the two built C++ oracles and write --evidence")
     parser.add_argument("--timeout", type=int, default=120, help="seconds per C++ model")
-    parser.add_argument("--mode", choices=("stock", "guard", "guard-removed", "effective-roots"), default="stock",
-                        help="stock 0.2.0, current guard or one of the two historical experiments")
+    parser.add_argument(
+        "--mode", choices=("supported", "stock", "guard", "guard-removed", "effective-roots"), default="supported",
+        help="supported affine profile, stock 0.2.0/0.2.1 guard, or one of the two historical experiments",
+    )
     args = parser.parse_args()
     if args.build_root:
         make_reference(args.build_root.resolve(), args.evidence, args.timeout)

@@ -1,5 +1,8 @@
 use super::{Excitation, PhysicsError, SolvedSectors, SolverLimits};
-use crate::geometry::{SpaceGroupElement, TheorySpec};
+use crate::geometry::{
+    EmbeddingFailure, EmbeddingSpec, Geometry, LocalElement, SpaceGroupElement, TheorySpec,
+    projection_generators, validate_embedding_for_theory,
+};
 use crate::math_core::{
     Algebra, DnClass, GaugeLattice, GaugeVector, LieFactor, Matrix, Rational, RightWeight,
     RootSystem, dynkin_labels, so8_class, weyl_reflect,
@@ -39,6 +42,58 @@ pub enum Multiplet {
     Tachyon { excited: bool, conjugate: bool },
 }
 
+#[derive(Debug)]
+pub enum GaugeAlgebraError {
+    Embedding(Box<EmbeddingFailure>),
+    Roots(PhysicsError),
+}
+
+impl std::fmt::Display for GaugeAlgebraError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Embedding(failure) => failure.error.fmt(f),
+            Self::Roots(error) => error.fmt(f),
+        }
+    }
+}
+
+impl std::error::Error for GaugeAlgebraError {}
+
+/// Validate an embedding and determine the projected nonabelian root system.
+/// The complementary abelian rank is 16 minus the rank of the root system.
+pub fn gauge_algebra(
+    geometry: &Geometry,
+    embedding: &EmbeddingSpec,
+    theory: TheorySpec,
+) -> Result<RootSystem<16>, GaugeAlgebraError> {
+    validate_embedding_for_theory(geometry, embedding, theory)
+        .map_err(GaugeAlgebraError::Embedding)?;
+    let generators = projection_generators(geometry.space_group(), embedding)
+        .map_err(|error| GaugeAlgebraError::Roots(error.into()))?;
+    projected_root_system(embedding.lattice, &generators).map_err(GaugeAlgebraError::Roots)
+}
+
+fn projected_root_system(
+    lattice: GaugeLattice,
+    generators: &[LocalElement],
+) -> Result<RootSystem<16>, PhysicsError> {
+    // Gauge roots see the same local generator shifts as projected states.
+    // An affine translation can turn an order-one Wilson line into a
+    // nontrivial contribution to the generator shift.
+    let constraints = generators
+        .iter()
+        .map(|generator| generator.shift().clone())
+        .collect::<Vec<_>>();
+    let roots = lattice.surviving_roots(&constraints);
+    let chamber = match lattice {
+        GaugeLattice::D16Plus => {
+            GaugeVector::from_integers([23, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0])
+        }
+        _ => GaugeVector::from_integers([23, 6, 5, 4, 3, 2, 1, 0, 23, 6, 5, 4, 3, 2, 1, 0]),
+    };
+    Ok(RootSystem::new(roots, &chamber)?)
+}
+
 /// A basis convention, computed independently of any anomaly calculation.
 /// The default U(1) basis is the rational RREF nullspace of the simple roots.
 /// Changing this basis changes charge coordinates, not the physical spectrum.
@@ -49,21 +104,7 @@ pub struct GaugeBasis {
 }
 impl GaugeBasis {
     pub fn from_solved(solved: &SolvedSectors) -> Result<Self, PhysicsError> {
-        let model = solved.model();
-        let constraints = model
-            .shifts()
-            .iter()
-            .chain(model.wilson_lines())
-            .cloned()
-            .collect::<Vec<_>>();
-        let roots = model.lattice().surviving_roots(&constraints);
-        let chamber = match model.lattice() {
-            GaugeLattice::D16Plus => {
-                GaugeVector::from_integers([23, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0])
-            }
-            _ => GaugeVector::from_integers([23, 6, 5, 4, 3, 2, 1, 0, 23, 6, 5, 4, 3, 2, 1, 0]),
-        };
-        let system = RootSystem::new(roots, &chamber)?;
+        let system = projected_root_system(solved.model().lattice(), solved.gamma_generators())?;
         let simple = system
             .factors()
             .iter()

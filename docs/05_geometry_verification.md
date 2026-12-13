@@ -146,11 +146,11 @@ Keiner dieser Befunde wurde durch Änderungen an der Originalquelle kaschiert.
 
 - Die allgemeinen Raumgruppenoperationen unterstützen rationale affine
   Generatortranslationen. Fixloci und frei wirkende Beispiele werden geprüft.
-  `embed` deckt derzeit reine Twist-Lifts ab; nichttriviale Rototranslations-
-  Einbettungen und nichtverschwindende Wilsonlinien in kontinuierlichen freien
-  Richtungen liefern `UnsupportedEmbedding`. Dafür fehlen separate
-  Narain-/Oracle-Referenzen. Frei wirkende Zusatz-Wilsonlinien sind kein
-  behaupteter Teil dieses Einbettungsprofils.
+  Seit 0.3.0 unterstützt `embed` das [affine Profil](20_release_0_3_0.md)
+  mit separaten Potenz- und Sektionsbedingungen. Nichtverschwindende
+  Wilsonlinien in kontinuierlichen freien Richtungen bleiben gesperrt.
+  Freie zusätzliche Wilsonlinien und eine allgemeine Narain-Beschreibung
+  sind weiterhin offen.
 - Die Torsionsdaten beschreiben zertifizierte alternierende Bicharaktere auf der
   Abelianisierung, keine behauptete vollständige Klassifikation von H². Für die
   Legacy-SUSY-Konvention entspricht `a` dem Punktpaar (m,n), `b/c` den gemischten

@@ -5,26 +5,27 @@ Dies ist eine Sammlung zukünftiger Arbeitsbereiche, keine Zusage bereits
 implementierter Funktionen oder eines vollständigen Ports der C++-Programme.
 Der aktuelle Umfang steht im [Portierungs- und Paketierungsreview](./docs/14_precommit_review.md).
 
-## Nächste Ausbaustufe nach v0.2.1
+## Stand nach v0.3.0
 
-Version 0.2.1 führt eine hinreichende Phasenbedingung für reine Drehungen ein.
-Die [physikalische Vorprüfung](docs/19_physikalische_vorpruefung.md) erklärt,
-wie sich diese Grenze auf bestehende Modelle auswirkt.
+Der [Abnahmebericht](docs/20_release_0_3_0.md) beschreibt den Geometriekatalog,
+den affinen Projektor und den gemessenen Eichalgebra-Vorfilter. Für alle
+138 räumlichen IDs liegen Vergleichsrechnungen der drei Standardeinbettungen
+vor. Eine der 414 C++-Referenzen verwendet rekonstruierte Zentralisatoren.
 
-Für v0.3.0 haben die Eicheinbettung von Rototranslationen, die Klärung
-gekoppelter Wilsonlinien und ein aus Python nutzbarer Geometriekatalog
-Priorität. Der Arbeitsplan enthält Referenzeingaben, offene Physikfragen und
-Abnahmekriterien. Er beschreibt auch den Versuch eines Eichalgebra-Vorfilters
-und die spätere Erweiterung auf gezielte Materiespektren.
-[Arbeitsplan für v0.3.0](docs/17_release_0_3_0_plan.md)
+Offen bleiben insbesondere die Erweiterung über die separat geprüften
+Potenz- und Sektionsbedingungen hinaus, die Unterschiede zu vier historischen
+Wilson-Tabellen sowie unabhängige Vergleiche weiterer nichttrivialer
+Wilsonlinien. Für Massensuchen sind ein nativer Batch für die allgemeine
+Eichalgebra und ein CPU-/GPU-Vergleich mit exaktem Kontrollpfad sinnvoll.
+Eine Klassifikation sichtbarer Materie und Hyperladung ist separat zu planen.
+Der ursprüngliche [Arbeitsplan](docs/17_release_0_3_0_plan.md) und die folgenden
+Abschnitte dokumentieren den Ausgangspunkt und die Abnahmekriterien.
 
 ## Eicheinbettungen für Rototranslationen
 
-Version 0.2.1 enthält [zehn C++-Referenzfälle und fünf Gegenproben](docs/evidence/affine_z2xz2_cpp_020.json).
-Die [Regression](tests/ground_truth/audit_affine.py) prüft mit `--mode guard`,
-dass die Bibliothek diese Geometrien als Eingaben verarbeiten kann und
-affine Einbettungen weiterhin als nicht unterstützt ausweist. Für v0.3.0 ist
-die Prüfung der affinen Einbettungen bis zum 4D-Spektrum vorgesehen.
+Die [Regression](tests/ground_truth/audit_affine.py) prüft in 0.3.0 mit
+`--mode supported` die [zehn positiven und fünf negativen C++-Fälle](docs/evidence/affine_z2xz2_cpp_020.json).
+`--mode guard` reproduziert die frühere Sperre mit 0.2.1.
 
 Die archivierten SUSY- und non-SUSY-Kataloge enthalten dieselben 138 räumlichen
 Geometrien. Bei 60 sind die sechs Translationskoordinaten jedes Twistgenerators
@@ -57,7 +58,7 @@ Die [Anleitung zur Oracle-Reproduktion](tests/ground_truth/README.md)
 beschreibt die separat benötigten C++-Quellen. Die Geometriedateien
 heißen `Geometry_Z2xZ2_1_2.txt` und `Geometry_Z2xZ2_10_2.txt`.
 
-**Prüfauftrag.** Aus den affinen Raumgruppenrelationen die Bedingungen an
+**Abnahmekriterien des ursprünglichen Plans.** Aus den affinen Raumgruppenrelationen die Bedingungen an
 Shifts und Wilsonlinien sowie die zulässigen Koeffizientenperioden herleiten.
 Lokale Eichshifts und Projektionsphasen für die Referenzfälle einzeln prüfen,
 anschließend die 4D-Eichfaktoren und Feldmultiplizitäten mit C++ vergleichen.
@@ -67,9 +68,9 @@ Referenzmodelle für SUSY Spin(32)/ℤ₂.
 
 ## Gekoppelte Wilsonlinien auf Z₄ als Validierungsfrage für die nächste Version
 
-**Stand 0.2.1.** Für reine Drehungen prüft der Kern die Paarungen aller
-Wilsonrelationen mit den Shifts und Wilsonlinien. Für weitergehende
-Phasenkonventionen und affine Generatoren bleibt die Frage offen.
+**Stand 0.3.0.** Die [Phasenregel für reine Drehungen](docs/19_physikalische_vorpruefung.md)
+gilt jetzt mit effektiven Shifts und zusätzlichen Relationen auch im
+[unterstützten affinen Profil](docs/20_release_0_3_0.md).
 
 **Beobachtung mit Orbifolder 0.2.0.** Auf dem
 non-SUSY-Hintergrund SO(16) × SO(16), Z₄ (1,1), identifiziert die Raumgruppe
@@ -102,7 +103,7 @@ C++-Diagnose haben die drei SU(2)-Faktoren 23, 17 und 13 Dubletts. Mit den
 beiden exakt gleichgesetzten Paaren ergeben sich 822 masselose Felder.
 [Dokumentierter C++-Fehler im Anomalierückgabewert](tests/ground_truth/ANOMALY_VALIDATION_AUDIT.md)
 
-**Prüfauftrag.** Für diesen Einzelfall und einen anomaliefreien Originalfall
+**Abnahmekriterien des ursprünglichen Plans.** Für diesen Einzelfall und einen anomaliefreien Originalfall
 die Phasen der gekoppelten Translationen in den verdrehten Sektoren unabhängig
 herleiten und mit den im Spektrum verwendeten Projektionen vergleichen. Dabei
 klären, ob eine zusätzliche Einbettungsbedingung fehlt, ob die

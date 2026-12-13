@@ -44,6 +44,22 @@ struct Affine {
     directions: [GaugeVector; WIDTH],
 }
 impl Affine {
+    fn wilson(lines: &[Self], weights: &[Rational; 6]) -> Self {
+        let combine = |pick: &dyn Fn(&Affine) -> GaugeVector| {
+            lines
+                .iter()
+                .zip(weights)
+                .filter(|(_, w)| !w.is_zero())
+                .fold(GaugeVector::zero(), |sum, (line, w)| {
+                    sum.add(&pick(line).scale(w))
+                })
+        };
+        Self {
+            center: combine(&|row| row.center.clone()),
+            directions: std::array::from_fn(|index| combine(&|row| row.directions[index].clone())),
+        }
+    }
+
     fn scale(&self, value: &Rational) -> Self {
         Self {
             center: self.center.scale(value),
@@ -493,7 +509,7 @@ impl PrefixMasker {
                 })
             })
             .map(|vector| vector.scale(&scale));
-        let rows = embedding
+        let mut rows = embedding
             .shifts
             .iter()
             .chain(&embedding.wilson_lines)
@@ -511,6 +527,16 @@ impl PrefixMasker {
                 },
             })
             .collect::<Vec<_>>();
+        let generators = geometry.space_group().generators();
+        for (i, g) in generators.iter().enumerate() {
+            if g.translation.coordinates().iter().any(|x| !x.is_zero()) {
+                let t = Affine::wilson(&rows[3..], g.translation.coordinates());
+                rows[i].center = rows[i].center.add(&t.center);
+                for (d, delta) in rows[i].directions.iter_mut().zip(t.directions) {
+                    *d = d.add(&delta);
+                }
+            }
+        }
         let mut polys = HashSet::new();
         let orders = embedding_orders(geometry);
         for (index, row) in rows.iter().enumerate() {
@@ -537,22 +563,13 @@ impl PrefixMasker {
                 &mut polys,
             )?;
         }
-        for relation in geometry.wilson_relations().relations() {
+        let mut fractional = Vec::new();
+        for relation in geometry.phase_relations() {
             let weights = relation.coordinates();
             if weights.iter().all(Rational::is_zero) {
                 continue;
             }
-            let combine = |pick: &dyn Fn(&Affine) -> GaugeVector| {
-                (0..6).fold(GaugeVector::zero(), |sum, index| {
-                    sum.add(&pick(&rows[index + 3]).scale(&weights[index]))
-                })
-            };
-            let combined = Affine {
-                center: combine(&|row| row.center.clone()),
-                directions: std::array::from_fn(|index| {
-                    combine(&|row| row.directions[index].clone())
-                }),
-            };
+            let combined = Affine::wilson(&rows[3..], weights);
             let zero = GaugeVector::zero();
             if combined.center == zero && combined.directions.iter().all(|v| v == &zero) {
                 continue;
@@ -560,7 +577,9 @@ impl PrefixMasker {
             lattice_forms(&combined, embedding.lattice, &mut polys)?;
             // Same vacuum-phase condition as the concrete embedding, including
             // cross terms when both the relation and its partner vary.
-            for row in &rows {
+            let mutual = !weights.iter().all(Rational::is_integer);
+            let extra = if mutual { &fractional[..] } else { &[] };
+            for row in rows.iter().chain(extra) {
                 polys.insert(Polynomial::product(
                     &combined,
                     row,
@@ -568,8 +587,10 @@ impl PrefixMasker {
                     BigInt::from(1),
                 )?);
             }
+            if mutual {
+                fractional.push(combined);
+            }
         }
-        let generators = geometry.space_group().generators();
         for left in 0..9 {
             for right in left..9 {
                 let twist = if right < 3 {

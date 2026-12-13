@@ -43,11 +43,45 @@ Python-Export kostet zusätzlich 9,642 s. Interpretation und Grenzen:
 Nach Installation des Wheels vergleicht `python tests/benchmark/check_wilson_phases.py`
 die Vorprüfung, die Präfixmasken und die Spektren mit den eingefrorenen
 Gegenproben. Der Standardlauf braucht weder das RL-Projekt noch die
-ursprünglichen C++-Programme. `python tests/ground_truth/audit_affine.py --mode guard`
-prüft die Grenze für affine Einbettungen. Beide Läufe gehören zur
-[Linux-Releaseprüfung](../verify_release.sh).
+ursprünglichen C++-Programme. `python tests/ground_truth/audit_affine.py --mode supported`
+prüft die positiven und negativen Referenzen für affine Einbettungen ab
+0.3.0. Beide Läufe gehören zur [Linux-Releaseprüfung](../verify_release.sh).
+Mit 0.2.1 prüft `--mode guard` stattdessen die damalige Abdeckungsgrenze.
 
 Die optionalen Katalogdaten und der Umfang der Vergleiche sind im
 [Bericht zur Vorprüfung](../../docs/19_physikalische_vorpruefung.md) beschrieben.
 Die älteren Skripte `release_020.py` und `audit_wilson.py` setzen für ihre
 historischen Spektrumsvergleiche das unveränderte 0.2.0-Paket voraus.
+
+## Exakter Vorfilter für die Eichalgebra
+
+```bash
+cargo run --release --locked -p orbifolder-data --example audit_gauge -- \
+  tests/benchmark/audit_gauge_corpus.json 3
+```
+
+Der Korpus enthält 36 verschiedene Einbettungen auf reinen Drehgeometrien
+aus allen drei Theorie- und Gitterkombinationen. Sechs haben die
+nichtabelsche Zielalgebra 3A₁. Die allgemeine Probe rekonstruiert aus den
+überlebenden Elternwurzeln die gesamte ADE-Faktormultimenge. Sie muss bei
+jedem Modell exakt mit der Vollrechnung und dem archivierten Spektrum
+übereinstimmen, einschließlich mehrfach auftretender Faktoren.
+
+Der Bericht gibt die Rohzeiten von fünf seriellen Pfaden aus. `full`
+berechnet jedes Spektrum. `general` prüft die vorbereitete Einbettung und
+deren ADE-Faktormultimenge. `rational` und `fixed` prüfen das 3A₁-Prädikat
+mit rationaler Arithmetik beziehungsweise mit beschränkten ganzzahligen
+Restklassen. `native` verwendet dieselbe Rust-Funktion wie
+`Geometry.gauge_algebra` und vergleicht auch die U(1)-Anzahl mit dem
+Vollpfad. Alle Vorfilter rechnen bei Treffern das volle Spektrum und
+verlangen dieselbe Summary wie im Vollpfad. Die anschließende Vollrechnung
+prüft die Einbettung des Treffers erneut. `microseconds_per_candidate`
+misst die Validierung, die drei Prädikate und die native Vorprüfung
+einschließlich ihrer Validierung. Der Geometrieaufbau und der
+Python-Export liegen außerhalb der Messung.
+
+Die Ganzzahlprobe ist auf das im Korpus belegte Ordnungsprofil beschränkt
+und nutzt bei unpassenden Koordinaten den rationalen Pfad. Die Messung
+verwendet 1/6 Treffer und einen CPU-Thread. Rototranslationen brauchen
+effektive Generator-Shifts einschließlich der Wilsonbeiträge. Dieser
+Benchmark lässt solche Einbettungen am Eingang ausdrücklich aus.

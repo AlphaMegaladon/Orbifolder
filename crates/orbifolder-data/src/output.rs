@@ -378,6 +378,9 @@ pub fn scan_error(e: &ComputeError, stage: &str) -> Value {
             ("physics_invalid", "embedding_order")
         }
         ComputeError::Model(ModelError::WilsonRelation) => ("physics_invalid", "wilson_relation"),
+        ComputeError::Model(ModelError::UnsupportedAffineLift { .. }) => {
+            ("unsupported", "unsupported_affine_lift")
+        }
         ComputeError::Model(ModelError::UnsupportedWilsonPhase { .. }) => {
             ("unsupported", "unsupported_wilson_phase")
         }
@@ -413,6 +416,9 @@ pub fn scan_error(e: &ComputeError, stage: &str) -> Value {
     if let ComputeError::Model(ModelError::ModularInvariance { left, right, value }) = e {
         data["slots"] = json!([left, right]);
         data["value"] = rational(value);
+    }
+    if let ComputeError::Model(ModelError::UnsupportedAffineLift { relation }) = e {
+        data["relation"] = json!(relation);
     }
     if let ComputeError::Model(ModelError::UnsupportedWilsonPhase {
         relation,
